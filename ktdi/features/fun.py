@@ -19,7 +19,8 @@ from ktdi import common, config, db
 from ktdi.common import NO_PINGS, get_member, log, plural
 from ktdi.features import bread, committee, movie
 
-SPRAY_GIF_URL = "https://klipy.com/gifs/spray-bottle-3"
+SPRAY_GIF_URL = "https://klipy.com/gifs/spray-bottle-cat-spray-bottle"
+SPRAY_WARN_GIF_URL = "https://klipy.com/gifs/spray-bottle-3"  # /spray warn:True: the bottle, not (yet) used
 SPRAY_EMOJI = "💦"
 LOOT_GIF_URL = "https://klipy.com/gifs/perception-check-tom-cardy"
 # /bad is the non-violent telling-off; /badbonk is the violent one. Both put "Has been bad" on the rap sheet.
@@ -268,6 +269,16 @@ def get_bad_count(guild_id: int, user_id: int) -> int:
     return _scoped_sum("bad_counts", guild_id, user_id)
 
 
+def record_spray_warning(guild_id: int, user_id: int) -> None:
+    db.conn.execute("INSERT INTO spray_warnings (guild_id, user_id, count) VALUES (?, ?, 1) "
+                    "ON CONFLICT (guild_id, user_id) DO UPDATE SET count = count + 1", (guild_id, user_id))
+    db.conn.commit()
+
+
+def get_spray_warning_count(guild_id: int, user_id: int) -> int:
+    return _scoped_sum("spray_warnings", guild_id, user_id)
+
+
 def record_phrasing(guild_id: int, user_id: int) -> None:
     db.conn.execute("INSERT INTO phrasing_counts (guild_id, user_id, count) VALUES (?, ?, 1) "
                     "ON CONFLICT (guild_id, user_id) DO UPDATE SET count = count + 1", (guild_id, user_id))
@@ -380,12 +391,25 @@ async def update_briber_role(guild: discord.Guild) -> None:
 # --- Commands ---
 @commands.hybrid_command(name="spray", description="Spray the degenerate.")
 @commands.guild_only()
-async def spray(ctx: commands.Context, target: discord.Member | None = None):
+@app_commands.describe(target="Optional: who's getting sprayed (it goes on their rap sheet)",
+                       warn="Just a warning: show them the bottle, without spraying. Off unless you say so")
+async def spray(ctx: commands.Context, target: discord.Member | None = None, warn: bool = False):
     """Posts the spray bottle. Name someone (`/spray @dave`) and it goes on their rap sheet, unless their spray
     insurance covers it (`/insurance`). Typed, reply to someone's message with `!spray` to spray whoever wrote it.
     Reacting 💦 to a message does the same. Enough sprays, bads and bonks in one channel in a few minutes and the
-    committee writes it up as a war (`/wars`)."""
+    committee writes it up as a war (`/wars`).
+
+    `warn:True` is a warning shot: they're shown the bottle, not sprayed. It isn't a spray (insurance, spray futures
+    and wars don't hear about it), but the rap sheet remembers how many times they came close. Typed:
+    `!spray @dave yes`, or reply to them with `!spray yes`."""
     target = target or await replied_author(ctx)
+    if warn:
+        if target is None:
+            await ctx.send(SPRAY_WARN_GIF_URL)
+            return
+        record_spray_warning(ctx.guild.id, target.id)
+        await ctx.send(f"⚠️ {target.mention}, this is your warning. {SPRAY_WARN_GIF_URL}")
+        return
     if target is None:
         await ctx.send(SPRAY_GIF_URL)
         return
@@ -767,6 +791,9 @@ async def send_rap_sheet(ctx: commands.Context, user: discord.abc.User, unabridg
     lines = []
     if sprays:
         lines.append(f"Sprayed {plural(sprays, 'time')}.")
+    warnings = get_spray_warning_count(ctx.guild.id, user.id)
+    if warnings:
+        lines.append(f"⚠️ Came this close to being sprayed {plural(warnings, 'time')}.")
     times_bad = get_bad_count(ctx.guild.id, user.id)
     if times_bad:
         lines.append(f"🙅 Has been bad {plural(times_bad, 'time')}.")

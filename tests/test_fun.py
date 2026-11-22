@@ -21,6 +21,24 @@ def test_spray_counts_on_the_rap_sheet():
     assert "Sprayed 2 times." in ctx.last.content
 
 
+def test_a_spray_warning_is_a_near_miss_on_the_rap_sheet():
+    ctx = Ctx(SCOTT)
+    run(fun.spray.callback(ctx, DAVE, warn=True))
+    assert ctx.last.content == f"⚠️ <@2>, this is your warning. {fun.SPRAY_WARN_GIF_URL}"
+    run(fun.spray.callback(ctx, DAVE, warn=True))
+    run(fun.spray.callback(ctx, warn=True))  # no target: the bottle, shown to nobody in particular
+    assert ctx.last.content == fun.SPRAY_WARN_GIF_URL
+    assert fun.get_spray_warning_count(111, DAVE.id) == 2 and fun.get_spray_count(111, DAVE.id) == 0  # Not sprayed
+    sheet = Ctx(SCOTT)
+    run(fun.rapsheet.callback(sheet, DAVE))
+    assert "⚠️ Came this close to being sprayed 2 times." in sheet.last.content
+    assert "Sprayed" not in sheet.last.content.replace("being sprayed", "")
+
+
+def test_the_spray_and_the_warning_are_different_gifs():
+    assert fun.SPRAY_GIF_URL.endswith("spray-bottle-cat-spray-bottle") and fun.SPRAY_WARN_GIF_URL != fun.SPRAY_GIF_URL
+
+
 def test_clean_record():
     ctx = Ctx(SCOTT)
     run(fun.rapsheet.callback(ctx, DAVE))

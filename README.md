@@ -37,7 +37,7 @@ every subcommand, option and example.
 
 ### [💦 Rap sheet](docs/COMMANDS.md#rap-sheet)
 Sprays, telling-offs, blame, bribes and the committee.
-- `spray`: spray the degenerate · `allspray`: spray the whole server, sparing whoever you name
+- `spray`: spray the degenerate (or just warn them) · `allspray`: spray the whole server, sparing whoever you name
 - `rapsheet`: someone's sprays, bribes, expunges and bails
 - `bad` / `badbonk`: a telling-off GIF, without or with a bonk · `tdoi`: spray yourself, on the Don's orders
 - `phrasing`: call someone out for phrasing (or right-click their message > Apps > Phrasing)

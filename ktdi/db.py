@@ -110,6 +110,14 @@ SCHEMA = [
     )
     """,
     """
+    CREATE TABLE IF NOT EXISTS spray_warnings (
+        guild_id INTEGER NOT NULL,
+        user_id  INTEGER NOT NULL,
+        count    INTEGER NOT NULL DEFAULT 0,  -- times they came close to being sprayed (/spray warn:True)
+        PRIMARY KEY (guild_id, user_id)
+    )
+    """,
+    """
     CREATE TABLE IF NOT EXISTS phrasing_counts (
         guild_id INTEGER NOT NULL,
         user_id  INTEGER NOT NULL,
