@@ -117,6 +117,10 @@ ktdi/
 │   ├── movie.py       movie night: /nowplaying (!np; with rate, predict, bingo underneath) and /shhh (✅/❌ judging listener);
 │   │                  related subcommands are one slash subcommand with an option (sync [time]), the old ones
 │   │                  typed-only (with_app_command=False, extras["merged_into"]: see §6)
+│   ├── movienight.py  /nowplaying schedule (set, show, reschedule, skip, cancel): when movie night is, kept apart
+│   │                  from the film; worked out from the rule on every ask (lib/screenings.py), so asking changes
+│   │                  nothing. 🔔 Remind me and ⚠️ Content warnings buttons (DynamicItems); reminder_loop pings
+│   │                  whoever opted in. Added to movie's /nowplaying group in setup()
 │   ├── units.py       /abm, /imperial, /metric
 │   ├── timezones.py   /timezone (convert, set, show, clear); parsing lives in lib/timezones.py
 │   ├── weather.py     /weather: Open-Meteo's forecast (lib/openmeteo.py) next to 1893 weather lore; /weather here
@@ -151,7 +155,9 @@ ktdi/
     │                  voters say yes to, looked up at most weekly (movie_warnings)
     ├── tmdb.py        where a film's streaming, for /nowplaying: TMDB's free API (JustWatch's data), with
     │                  TMDB_READ_TOKEN; per country (TMDB_REGIONS: GB,PL,US), service names and JustWatch's page,
-    │                  looked up at most weekly (movie_providers)
+    │                  looked up at most weekly (movie_providers), with the film's poster and running time
+    ├── screenings.py  movie night's schedule: one-off or recurring ("saturday 8pm" vs "saturdays 8pm", on
+    │                  reminders.py's parser), and the next screening, worked out from the rule (skips, a moved one)
     ├── etiquette.py   /etiquette's situations: today's words (texting, D&D) filed under the manuals' topics
     ├── etiquette.json /etiquette's rules: hand-picked, word for word, from Routledge's and Hartley's manuals
     │                  (1860s, Gutenberg), each tagged with its topics
@@ -402,6 +408,8 @@ One SQLite file, opened once (`db.conn`). Schema lives in `db.SCHEMA`; changes t
 | `movie_streams` | where a film's streaming: links people added (`/nowplaying set stream:`), by guild and the film's `title_key`, so they stay with it for rewatches |
 | `movies` | one row per **watch** of a film: title (and `title_key`, casefolded, to match rewatches), who set it, started/paused/ended times, seconds paused, `watch_number` (fixed at `/nowplaying start`, counting earlier watches through `scope()`), `archived_at` for the watchlist (the to-watch list: added, imported from Letterboxd, or set aside unstarted), `link` (its Letterboxd page), `dropped_at` (taken off the watchlist; kept) and `struck_at` (struck off as watched: still listed, crossed out, left out of random votes) and `from_watchlist` (lined up from the watchlist: when that watch ends, `keep_on_watchlist_struck()` adds a fresh struck entry, since the watch's own row keeps its ratings and predictions). A server's current film is its row that's neither ended nor archived; that and the watchlist are per server, never shared. `/nowplaying history` and `/nowplaying predictions` read through `scope()`. Nothing is deleted: a film swapped or ended before it starts is archived, predictions and all, and `/nowplaying set` of the same title restores it. |
 | `movie_votes` / `movie_vote_options` | `/nowplaying vote`: the Discord poll's message, and which poll answer (1, 2, 3...) is which watchlist film. The votes themselves stay in Discord; the bot reads them when the poll closes (`/nowplaying vote end`, or the "poll results" message Discord posts when its time runs out). One open vote per server. |
+| `movie_schedules` | `/nowplaying schedule`: when movie night is, one row per server, separate from `movies` (changing the film never moves it, and moving it never touches the film, predictions or bingo). A recurring rule (`days`, `time`, `every_weeks`, `anchor`, as `campaign_reminders`) in the `zone` it was set in, and/or `extra_at` (a one-off, or a screening moved by reschedule); `skipped` lists regular dates skipped or moved. The next screening is never stored: it's worked out each time (`screenings.next_screening`), so asking changes nothing. `reminded_for` is the screening the last reminder went out for. |
+| `movie_night_reminders` | who pressed 🔔 Remind me, per server: pinged `lead_minutes` before each movie night, and when it moves, is skipped or is cancelled. Kept when the schedule changes. |
 | `movie_ratings` | `/nowplaying rate` scores, per (movie, person) |
 | `movie_predictions` / `movie_prediction_votes` | sealed `/nowplaying predict`ions, each tied to its film by `movie_id`. `message_id` is set when `/nowplaying end` reveals them, and ✅/❌ reactions on that message are the votes (called it if ✅ > ❌). Only revealed ones are ever shown (`/nowplaying history <film>`, rap sheets); archived films keep theirs, still sealed. |
 | `movie_canon` / `movie_canon_votes` | `/nowplaying canon` claims, against the watch they were proposed in (`movie_id`) and the title (`title_key`), so accepted canon (✅ > ❌, proposer can't vote) is read out at the start of later watches. The ✅/❌ listener is shared with predictions (`movie.VOTE_TABLES`). |

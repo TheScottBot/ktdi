@@ -88,8 +88,8 @@ def command_help_embed(command: commands.Command) -> discord.Embed:
         color=discord.Color.blurple(),
     )
     shelved = oldbooks.shelved(command.qualified_name)
-    if isinstance(command, commands.Group):
-        embed.title = f"/{command.name}"
+    if isinstance(command, commands.Group):  # A subgroup by its full name: /nowplaying watchlist
+        embed.title = f"/{command.qualified_name}"
     elif shelved:  # A book asked through its shelf: /esoteric book:talisman [thing], or !talisman
         embed.title = f"{shelved.asked()} {command.signature}".strip()
     elif merged := command.extras.get("merged_into"):  # Typed only now: in the slash menu it's part of another

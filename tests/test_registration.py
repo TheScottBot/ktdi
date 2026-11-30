@@ -33,8 +33,8 @@ SUBCOMMANDS = {
     "wisdom": ["now", "setup"],
     "bread": ["scores", "setup", "today"],
     "insurance": ["buy", "complain", "status"],
-    "nowplaying": ["bingo", "canon", "cw", "end", "history", "objection", "pause", "predict", "rate", "set", "show", "start",
-                   "sync", "vote", "watchlist"],
+    "nowplaying": ["bingo", "canon", "cw", "end", "history", "objection", "pause", "predict", "rate", "schedule", "set",
+                   "show", "start", "sync", "vote", "watchlist"],
     "timezone": ["clear", "convert", "set", "show"],
     "campaign": ["add", "edit", "list", "message", "remind", "remove", "reschedule", "show", "skip", "unremind"],
     "quote": ["add", "claim", "delete", "dissociate", "last", "random", "search", "show"],
@@ -68,6 +68,8 @@ def test_slash_commands(loaded_bot):
     assert sorted(c.name for c in watchlist.commands) == ["add", "remove", "show", "strike"]
     assert sorted(c.name for c in nowplaying.get_command("vote").commands) == ["end", "start"]
     assert sorted(c.name for c in nowplaying.get_command("bingo").commands) == ["card"]
+    assert sorted(c.name for c in nowplaying.get_command("schedule").commands) == [
+        "cancel", "reschedule", "set", "show", "skip"]
     for group in ("wisdom", "almanac", "bread"):
         assert sorted(c.name for c in tree.get_command(group).get_command("setup").commands) == ["here", "show", "stop"]
     assert tree.get_command("np") is None  # slash commands can't have aliases: /nowplaying only
@@ -234,6 +236,12 @@ def test_every_help_page_fits_discord_even_with_everything(loaded_bot, monkeypat
     for page in pages:
         assert len(page) <= help_feature.EMBED_TOTAL_LIMIT and len(page.description) <= 4096, page.title
     assert len(lines) <= 25  # The menu holds 25 sections
+
+
+def test_a_subgroup_is_titled_by_its_full_name(loaded_bot):
+    schedule = help_feature.command_help_embed(loaded_bot.get_command("nowplaying schedule"))
+    assert schedule.title == "/nowplaying schedule"
+    assert "/nowplaying schedule set <when>" in [f.name for f in schedule.fields]
 
 
 def test_a_group_lists_its_own_slash_subcommand(loaded_bot):

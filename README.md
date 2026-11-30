@@ -82,7 +82,7 @@ The household shelf, Mrs Beeton, manners, Culpeper's cures and the almanac.
 
 ### [🎬 Movie night](docs/COMMANDS.md#movie-night)
 Countdowns, bingo, votes and ratings.
-- `nowplaying`: what's on, starting together, pauses, the watchlist, votes, bingo and ratings · `shhh`: quiet, please
+- `nowplaying`: what's on and when movie night is, starting together, pauses, the watchlist, votes, bingo and ratings · `shhh`: quiet, please
 
 ### [📏 Measurements](docs/COMMANDS.md#measurements)
 Units, sincerely or absurdly.

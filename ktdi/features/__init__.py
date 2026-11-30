@@ -44,6 +44,7 @@ FEATURES = [
     "ktdi.features.play",
     "ktdi.features.etiquette",
     "ktdi.features.movie",
+    "ktdi.features.movienight",
     "ktdi.features.units",
     "ktdi.features.timezones",
     "ktdi.features.weather",

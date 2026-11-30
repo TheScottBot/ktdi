@@ -316,6 +316,30 @@ SCHEMA = [
     )
     """,
     """
+    CREATE TABLE IF NOT EXISTS movie_schedules (  -- /nowplaying schedule: when movie night is (not which film: that's movies)
+        guild_id     INTEGER PRIMARY KEY,
+        channel_id   INTEGER NOT NULL,  -- where it was set, and where its reminders go
+        created_by   INTEGER NOT NULL,
+        zone         TEXT NOT NULL,     -- the timezone it was set in: 8pm stays 8pm there when the clocks change
+        days         TEXT,              -- a recurring one: "5" = Saturdays (as campaign_reminders); NULL for a one-off
+        time         TEXT,              -- "20:00", in zone
+        every_weeks  INTEGER,           -- 1 weekly, 2 fortnightly
+        anchor       TEXT,              -- a date in an "on" week, for fortnightly
+        extra_at     TEXT,              -- a one-off, or a screening moved with reschedule: ISO 8601 UTC
+        skipped      TEXT NOT NULL DEFAULT '',  -- regular screenings' dates (in zone) skipped or moved: "2026-12-06,..."
+        lead_minutes INTEGER NOT NULL,  -- reminders go this long before
+        reminded_for TEXT,              -- the screening the last reminder was for (UTC), so each gets one
+        created_at   TEXT NOT NULL
+    )
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS movie_night_reminders (  -- who's asked to be pinged before movie night (🔔 Remind me)
+        guild_id INTEGER NOT NULL,
+        user_id  INTEGER NOT NULL,
+        PRIMARY KEY (guild_id, user_id)
+    )
+    """,
+    """
     CREATE TABLE IF NOT EXISTS movie_ratings (
         movie_id INTEGER NOT NULL,
         user_id  INTEGER NOT NULL,

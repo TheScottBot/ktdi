@@ -7,6 +7,9 @@ into each service (people add those: /nowplaying set stream:).
 
 It needs a TMDB "API Read Access Token" in TMDB_READ_TOKEN (sent as a header, so it never appears in a URL). TMDB and
 JustWatch ask to be credited: the lines it makes say "via JustWatch", and /help nowplaying set credits TMDB.
+
+The same look-up gets the film's poster (from the search) and running time (from its details, which come with where
+it's on: append_to_response), for /nowplaying schedule's card.
 """
 
 import re
@@ -18,6 +21,7 @@ from urllib.parse import urlencode
 import aiohttp
 
 API = "https://api.themoviedb.org/3"
+POSTERS = "https://image.tmdb.org/t/p/w342"  # A poster_path goes on the end
 YEAR_RE = re.compile(r"^(.*?)\s*\((\d{4})\)\s*$")
 
 
@@ -33,9 +37,12 @@ class Country:
 class Providers:
     title: str  # As TMDB has it, with its year: "Alien (1979)"
     countries: dict[str, Country] = field(default_factory=dict)  # "GB" -> where it's on there, in the order asked
+    poster: str | None = None  # The poster image's URL
+    runtime: int | None = None  # Minutes
 
     def to_json(self) -> dict:
-        return {"title": self.title, "countries": {code: there.__dict__ for code, there in self.countries.items()}}
+        return {"title": self.title, "countries": {code: there.__dict__ for code, there in self.countries.items()},
+                "poster": self.poster, "runtime": self.runtime}
 
     @classmethod
     def from_json(cls, data: dict) -> "Providers":
@@ -47,7 +54,7 @@ class Providers:
             stream = tidy(there["stream"])
             countries[code] = Country(there["link"], stream, [n for n in tidy(there["rent"]) if n not in stream],
                                       [n for n in tidy(there["buy"]) if n not in stream])
-        return cls(data["title"], countries)
+        return cls(data["title"], countries, data.get("poster"), data.get("runtime"))
 
 
 # (url, token) -> (HTTP status, JSON). Swappable so tests don't touch the internet.
@@ -119,10 +126,14 @@ async def find(title: str, token: str, regions: tuple[str, ...] = ("GB",), get: 
         if not results:
             return None
         film = results[0]
-        status, watch = await reader(f"{API}/movie/{film['id']}/watch/providers", token)
+        # The film's details (its running time) with where it's on, in one request
+        status, details = await reader(f"{API}/movie/{film['id']}?append_to_response=watch/providers", token)
         if status != 200:
-            raise ValueError(f"TMDB watch providers said {status}")
+            raise ValueError(f"TMDB film details said {status}")
+    watch, runtime = details.get("watch/providers") or {}, details.get("runtime")
+    poster = f"{POSTERS}{film['poster_path']}" if film.get("poster_path") else None
     released = (film.get("release_date") or "")[:4]
     everywhere = watch.get("results") or {}
     return Providers(title=f"{film.get('title') or name}" + (f" ({released})" if released else ""),
-                     countries={code: country(everywhere.get(code) or {}) for code in regions})
+                     countries={code: country(everywhere.get(code) or {}) for code in regions},
+                     poster=poster, runtime=runtime if isinstance(runtime, int) and runtime > 0 else None)

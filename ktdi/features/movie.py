@@ -460,6 +460,8 @@ def cached_providers(title: str) -> tuple[tmdb.Providers | None, datetime | None
         return None, None  # From before it did several countries: looked up again
     if found and set(found.countries) != set(config.TMDB_REGIONS):
         return None, None  # The countries asked for have changed since
+    if found and "runtime" not in json.loads(row[0]):
+        return None, None  # From before it kept the poster and running time: looked up again
     return found, datetime.fromisoformat(row[1])
 
 
@@ -992,6 +994,60 @@ def warnings_text(movie: Movie, found: ddd.Warnings | None, ours: list[str], not
     return "\n".join(lines)
 
 
+async def gather_warnings(movie: Movie) -> tuple[ddd.Warnings | None, str]:
+    """Does the Dog Die's warnings for the film, and a note saying why there aren't any (not set up, not reachable,
+    doesn't know the film)."""
+    if not config.DDD_API_KEY:
+        return None, "Does the Dog Die's aren't set up on this bot (it needs `DDD_API_KEY`)."
+    try:
+        found = await warnings_for(movie.title)
+    except (aiohttp.ClientError, TimeoutError, ValueError, KeyError, TypeError) as error:
+        log.warning("Couldn't get content warnings for %r: %s", movie.title, error)
+        return None, "I couldn't reach Does the Dog Die just now. Try again in a bit."
+    if found is None:
+        return None, f"Does the Dog Die doesn't know {movie.name}. A year in the title can help: `Alien (1979)`."
+    return found, ""
+
+
+class WarningsButton(discord.ui.DynamicItem[discord.ui.Button], template=r"np-cw:(?P<movie>[0-9]+)"):
+    """⚠️ Content warnings, on a film's post: the warnings come back to whoever pressed it, privately, so nobody's
+    spoiled and nobody has to say out loud that they're checking. Its custom_id names the film, so it works after a
+    restart, and on an old post it's still that film's."""
+
+    def __init__(self, movie_id: int):
+        super().__init__(discord.ui.Button(label="Content warnings", emoji="⚠️", style=discord.ButtonStyle.secondary,
+                                           custom_id=f"np-cw:{movie_id}"))
+        self.movie_id = movie_id
+
+    @classmethod
+    async def from_custom_id(cls, interaction: discord.Interaction, item: discord.ui.Button, match):
+        return cls(int(match["movie"]))
+
+    async def callback(self, interaction: discord.Interaction):
+        await send_private_warnings(interaction, self.movie_id)
+
+
+async def send_private_warnings(interaction: discord.Interaction, movie_id: int) -> None:
+    movie = get_movie(movie_id)
+    if movie is None or movie.guild_id != interaction.guild_id:
+        await interaction.response.send_message("⚠️ I can't find that film any more.", ephemeral=True)
+        return
+    await interaction.response.defer(thinking=True, ephemeral=True)  # Does the Dog Die can take a moment
+    found, note = await gather_warnings(movie)
+    ours = own_warnings(movie.guild_id, movie.title)
+    text = warnings_text(movie, found, ours, note) if found or ours else f"⚠️ {note}"
+    await interaction.followup.send(text, ephemeral=True, allowed_mentions=NO_PINGS)
+
+
+def film_view(movie: Movie | None) -> discord.ui.View | None:
+    """The buttons on a post about a film: its content warnings (privately)."""
+    if movie is None:
+        return None
+    view = discord.ui.View(timeout=None)
+    view.add_item(WarningsButton(movie.id))
+    return view
+
+
 @np_group.command(name="cw", description="Content warnings for the film that's on (Does the Dog Die, and our own).")
 @app_commands.describe(add="Add a warning of our own to the film that's on (e.g. lots of direct eye contact); none "
                            "clears ours")
@@ -1031,18 +1087,7 @@ async def np_cw(ctx: commands.Context, *, add: str | None = None):  # Typed: !np
             return
         log.info("[%s] %s added a content warning for %r", ctx.guild.name, ctx.author, movie.title)
     ours = own_warnings(ctx.guild.id, movie.title)
-    found, note = None, ""
-    if not config.DDD_API_KEY:
-        note = "Does the Dog Die's aren't set up on this bot (it needs `DDD_API_KEY`)."
-    else:
-        try:
-            found = await warnings_for(movie.title)
-        except (aiohttp.ClientError, TimeoutError, ValueError, KeyError, TypeError) as error:
-            log.warning("Couldn't get content warnings for %r: %s", movie.title, error)
-            note = "I couldn't reach Does the Dog Die just now. Try again in a bit."
-        else:
-            if found is None:
-                note = f"Does the Dog Die doesn't know {movie.name}. A year in the title can help: `Alien (1979)`."
+    found, note = await gather_warnings(movie)
     if found is None and not ours and add is None:
         await ctx.send(f"⚠️ {note}", ephemeral=True, allowed_mentions=NO_PINGS)
         return
@@ -1052,7 +1097,13 @@ async def np_cw(ctx: commands.Context, *, add: str | None = None):  # Typed: !np
 
 @np_group.command(name="show", description="What's lined up or playing, and how far in.")
 async def np_show(ctx: commands.Context):
-    message = await ctx.send(status_text(current_movie(ctx.guild.id)), allowed_mentions=NO_PINGS)
+    """What's lined up (or playing, and how far in), where it's streaming, and when the next movie night is
+    (`/nowplaying schedule`). The ⚠️ Content warnings button shows the film's warnings to just you."""
+    from ktdi.features import movienight  # Here, not at the top: movienight needs this module first.
+    movie = current_movie(ctx.guild.id)
+    screening = movienight.screening_line(ctx.guild.id)
+    content = status_text(movie) + (f"\n{screening}" if screening else "")
+    message = await ctx.send(content, view=film_view(movie), allowed_mentions=NO_PINGS)
     await add_providers(ctx.guild.id, message)  # A film lined up before there was a token, or still playing
 
 
@@ -1088,7 +1139,8 @@ async def np_set(ctx: commands.Context, *, title: str = "", stream: str | None =
         set_up_next(ctx.guild.id, title, ctx.author.id)
         await add_stream_link(ctx, stream)
         return
-    message = await ctx.send(set_up_next(ctx.guild.id, title, ctx.author.id), allowed_mentions=NO_PINGS)
+    text = set_up_next(ctx.guild.id, title, ctx.author.id)
+    message = await ctx.send(text, view=film_view(current_movie(ctx.guild.id)), allowed_mentions=NO_PINGS)
     await add_providers(ctx.guild.id, message)
 
 
@@ -1415,6 +1467,10 @@ def finish_vote(vote: Vote, poll: discord.Poll | None, user_id: int) -> str:
 
     text = f"🗳️ **{winner.name}** wins with {plural(best, 'vote')}"
     text += f" (a {len(tied)}-way tie, settled by coin toss)." if len(tied) > 1 else "."
+    from ktdi.features import movienight  # Here, not at the top: movienight needs this module first.
+    screening = movienight.screening_line(vote.guild_id)
+    if screening:
+        text += f"\n{screening}"
     playing = current_movie(vote.guild_id)
     on_watchlist = any(m.id == winner.id for m in watchlist(vote.guild_id))
     if playing and playing.started_at:
@@ -1468,8 +1524,11 @@ async def np_vote(ctx: commands.Context, count: commands.Range[int, 2, 10] = 5,
     for movie in chosen:
         poll.add_answer(text=answer_text(movie.title))
     when = f"in {plural(hours, 'hour')}, or when someone runs" if hours else "when someone runs"
+    from ktdi.features import movienight  # Here, not at the top: movienight needs this module first.
+    screening = movienight.screening_line(ctx.guild.id, "For movie night")
     try:
-        message = await ctx.send(f"-# Voting closes {when} `/nowplaying vote end`. The winner gets lined up. "
+        message = await ctx.send((f"{screening}\n" if screening else "") +
+                                 f"-# Voting closes {when} `/nowplaying vote end`. The winner gets lined up. "
                                  f"`/nowplaying vote` finds this again.", poll=poll)
     except discord.Forbidden:
         await ctx.send("I need the **Send Polls** permission in this channel.", ephemeral=True)
@@ -2105,3 +2164,4 @@ async def setup(bot: commands.Bot):
     bot.add_listener(prediction_vote, "on_raw_reaction_add")
     bot.add_listener(prediction_unvote, "on_raw_reaction_remove")
     bot.add_listener(vote_closed_by_itself, "on_message")
+    bot.add_dynamic_items(WarningsButton)  # Every film post's button, from before a restart too

@@ -5,7 +5,7 @@ import pytest
 from ktdi.lib import tmdb
 from tests.fakes import run
 
-ALIEN = {"id": 348, "title": "Alien", "release_date": "1979-05-25"}
+ALIEN = {"id": 348, "title": "Alien", "release_date": "1979-05-25", "poster_path": "/alien.jpg"}
 PROVIDERS = {"results": {
     "GB": {"link": "https://www.themoviedb.org/movie/348-alien/watch?locale=GB",
            "flatrate": [{"provider_name": "Disney Plus"}, {"provider_name": "Disney Plus"}],
@@ -26,7 +26,7 @@ def fake(search=None, providers=PROVIDERS, status=200):
         asked.append((url, token))
         if "/search/movie" in url:
             return status, {"results": [ALIEN] if search is None else search}
-        return 200, providers
+        return 200, {"runtime": 117, "watch/providers": providers}  # The film's details, with where it's on
     return get, asked
 
 
@@ -62,7 +62,29 @@ def test_each_country_asked_for_in_one_look_up():
     assert us.stream == [] and us.rent == ["Apple TV"] and us.link is None
     assert len(asked) == 2  # Every country comes back at once
     assert "year=1979" in asked[0][0] and "region=GB" in asked[0][0] and "secret" not in asked[0][0]
+    assert asked[1][0].endswith("/movie/348?append_to_response=watch/providers")
     assert all(token == "secret" for _, token in asked)  # A header, never in the URL
+
+
+def test_the_poster_and_running_time_come_too():
+    get, _ = fake()
+    found = run(tmdb.find("Alien (1979)", "secret", get=get))
+    assert found.poster == "https://image.tmdb.org/t/p/w342/alien.jpg" and found.runtime == 117
+    again = tmdb.Providers.from_json(found.to_json())
+    assert again.poster == found.poster and again.runtime == 117
+    old = tmdb.Providers.from_json({"title": "Alien (1979)", "countries": {}})  # Saved before it kept them
+    assert old.poster is None and old.runtime is None
+
+
+def test_no_poster_or_running_time_is_fine():
+    get, _ = fake(search=[{"id": 1, "title": "Obscure", "release_date": ""}])
+    original = get
+
+    async def no_runtime(url, token):
+        status, data = await original(url, token)
+        return status, ({**data, "runtime": 0} if "/movie/1?" in url else data)
+    found = run(tmdb.find("Obscure", "secret", get=no_runtime))
+    assert found.poster is None and found.runtime is None
 
 
 def test_a_country_with_nothing_and_an_unknown_film():
