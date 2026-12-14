@@ -108,6 +108,40 @@ def test_random_show_last_and_search():
     assert "#3" in interaction.last.embed.description and "#2" not in interaction.last.embed.description
 
 
+def test_every_quote_ten_a_page():
+    for n in range(1, 24):
+        q.add_quote(111, (DAVE if n % 2 else PAT).id, f"Quote number {n}", None, SCOTT.id)
+    ctx = Ctx(SCOTT, slash=False)
+    run(q.quote_prefix_all.callback(ctx))
+    first = ctx.last
+    assert first.embed.title == "💬 Every quote"
+    assert first.embed.footer.text.startswith("Page 1 of 3 · 23 quotes, newest first.")
+    assert first.embed.description.startswith("`#23`") and "`#13`" not in first.embed.description
+    back, forward = first.view.children
+    assert back.disabled and not forward.disabled
+    turned = Interaction(DAVE)  # Anyone can turn the pages
+    run(forward.callback(turned))
+    assert turned.last.embed.footer.text.startswith("Page 2 of 3") and "`#13`" in turned.last.embed.description
+    q.delete_quote(111, 1)
+    last = Interaction(PAT)
+    run(q.quote_slash_all.callback(last, page=9))  # Past the end: the last page, read afresh
+    assert last.last.embed.footer.text.startswith("Page 3 of 3 · 22 quotes") and "`#1`" not in last.last.embed.description
+
+
+def test_one_persons_quotes_and_none_at_all():
+    interaction = Interaction(SCOTT)
+    run(q.quote_slash_all.callback(interaction))
+    assert "No quotes saved yet" in interaction.last.content and interaction.last.private
+    q.add_quote(111, DAVE.id, "only me", None, SCOTT.id)
+    q.add_quote(111, PAT.id, "not me", None, SCOTT.id)
+    ctx = Ctx(SCOTT, slash=False)
+    run(q.quote_prefix_all.callback(ctx, DAVE))
+    assert ctx.last.embed.title == "💬 Every quote from dave" and "not me" not in ctx.last.embed.description
+    assert ctx.last.view is None  # It all fits on one page
+    run(q.quote_prefix_all.callback(ctx, User(5, "rando")))
+    assert "No quotes from rando" in ctx.last.content
+
+
 def test_delete_permissions():
     q.add_quote(111, DAVE.id, "mine", None, SCOTT.id)
     interaction = Interaction(PAT)

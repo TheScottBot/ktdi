@@ -37,7 +37,7 @@ SUBCOMMANDS = {
                    "show", "start", "sync", "vote", "watchlist"],
     "timezone": ["clear", "convert", "set", "show"],
     "campaign": ["add", "edit", "list", "message", "remind", "remove", "reschedule", "show", "skip", "unremind"],
-    "quote": ["add", "claim", "delete", "dissociate", "last", "random", "search", "show"],
+    "quote": ["add", "all", "claim", "delete", "dissociate", "last", "random", "search", "show"],
     "settings": ["shared_state", "show", "whospray_user"],
     "books": ["download", "search"],
     "rpg": ["download", "search"],

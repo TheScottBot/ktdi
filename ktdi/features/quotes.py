@@ -17,6 +17,7 @@ ANONYMOUS = 0  # user_id for quotes that aren't credited to anyone.
 QUOTE_MAX_LENGTH = 1000
 QUOTE_CONTEXT_MAX_LENGTH = 200
 QUOTE_LIST_MAX = 15
+PAGE_SIZE = 10  # /quote all: every quote, a page at a time (◀ ▶)
 QUOTE_COLUMNS = "id, guild_id, user_id, text, context, added_by, channel_id, message_id, created_at"
 MENTION_AT_START_RE = re.compile(r"^\s*<@!?(\d+)>\s*(.*)$", re.DOTALL)
 
@@ -237,6 +238,59 @@ def last_quotes(guild: discord.Guild, count: int, user: discord.abc.User | None 
     return Reply(embed=embed)
 
 
+def page_of(guild_id: int, page: int, user_id: int | None = None) -> tuple[list[Quote], int, int, int]:
+    """One page of every quote (or one person's), newest first: (its quotes, the page it is, how many pages, how many
+    quotes). Out of range is the nearest page."""
+    where, params = db.scope(guild_id)
+    if user_id is not None:
+        where, params = f"{where} AND user_id = ?", [*params, user_id]
+    total = db.conn.execute(f"SELECT COUNT(*) FROM quotes WHERE {where}", params).fetchone()[0]
+    pages = max(1, -(-total // PAGE_SIZE))
+    page = min(max(1, page), pages)
+    rows = db.conn.execute(f"SELECT {QUOTE_COLUMNS} FROM quotes WHERE {where} ORDER BY id DESC LIMIT ? OFFSET ?",
+                           (*params, PAGE_SIZE, (page - 1) * PAGE_SIZE)).fetchall()
+    return [Quote(*row) for row in rows], page, pages, total
+
+
+def quotes_page(guild_id: int, page: int, user: discord.abc.User | None = None,
+                ) -> tuple[discord.Embed | None, "QuotePages | None"]:
+    """A page of every quote, and its ◀ ▶ (None if it all fits on one). (None, None) if there are none."""
+    found, page, pages, total = page_of(guild_id, page, user.id if user else None)
+    if not found:
+        return None, None
+    who = f" from {user.display_name}" if user else ""
+    embed = discord.Embed(title=f"💬 Every quote{who}", description="\n".join(quote_line(q, 100) for q in found),
+                          color=discord.Color.gold())
+    embed.set_footer(text=f"Page {page} of {pages} · {total} quote{'s' if total != 1 else ''}, newest first. "
+                          "Show one in full with /quote show <number>.")
+    return embed, (QuotePages(guild_id, page, pages, user) if pages > 1 else None)
+
+
+class QuotePages(discord.ui.View):
+    """◀ ▶ under a page of quotes: anyone can turn them, for ten minutes. Each turn reads the quotes again, so one
+    added or deleted meanwhile shows."""
+
+    def __init__(self, guild_id: int, page: int, pages: int, user: discord.abc.User | None = None):
+        super().__init__(timeout=600)
+        self.guild_id, self.page, self.user = guild_id, page, user
+        self.back.disabled, self.forward.disabled = page <= 1, page >= pages
+
+    async def turn(self, interaction: discord.Interaction, page: int):
+        embed, view = quotes_page(self.guild_id, page, self.user)
+        if embed is None:
+            await interaction.response.edit_message(content="No quotes left.", embed=None, view=None)
+            return
+        await interaction.response.edit_message(embed=embed, view=view)
+
+    @discord.ui.button(emoji="◀️", style=discord.ButtonStyle.secondary)
+    async def back(self, interaction: discord.Interaction, button: discord.ui.Button):
+        await self.turn(interaction, self.page - 1)
+
+    @discord.ui.button(emoji="▶️", style=discord.ButtonStyle.secondary)
+    async def forward(self, interaction: discord.Interaction, button: discord.ui.Button):
+        await self.turn(interaction, self.page + 1)
+
+
 def find_quotes(guild: discord.Guild, text: str) -> Reply:
     results = search_quotes(guild.id, text.strip())
     if not results:
@@ -343,6 +397,20 @@ async def quote_prefix_last(ctx: commands.Context, count: int | None = 5, user: 
     await send_reply(ctx, last_quotes(ctx.guild, count or 5, user))
 
 
+@quote_prefix.command(name="all", aliases=["list"], usage="[user] [page]",
+                      description="Every quote, ten a page, with ◀ ▶ to turn; optionally from one person.")
+async def quote_prefix_all(ctx: commands.Context, user: discord.Member | None = None, page: int = 1):
+    """Every quote saved here (or one person's), newest first, ten a page: ◀ ▶ under it turn the pages, for anyone,
+    for ten minutes. Start on a later page with `page:3`. Each line is the quote's number, its start, who said it and
+    when; `/quote show <number>` shows one in full. Typed: `!quote all`, `!quote all @dave`, `!quote all 3`
+    (`!quote list` works too)."""
+    embed, view = quotes_page(ctx.guild.id, page, user)
+    if embed is None:
+        await send_reply(ctx, show_random_quote(ctx.guild, user))  # Its "no quotes yet"
+        return
+    await ctx.send(embed=embed, view=view, allowed_mentions=NO_PINGS)
+
+
 @quote_prefix.command(name="show", description="Show a quote by its number.")
 async def quote_prefix_show(ctx: commands.Context, number: int):
     await send_reply(ctx, show_quote(ctx.guild, number))
@@ -394,6 +462,17 @@ async def quote_slash_random(interaction: discord.Interaction, user: discord.Mem
 async def quote_slash_last(interaction: discord.Interaction,
                            count: app_commands.Range[int, 1, QUOTE_LIST_MAX] = 5, user: discord.Member | None = None):
     await respond(interaction, last_quotes(interaction.guild, count, user))
+
+
+@quote_slash.command(name="all", description="Every quote, ten a page, with ◀ ▶ to turn; optionally from one person.")
+@app_commands.describe(user="Only quotes from this person", page="Which page to start on (1 is the newest)")
+async def quote_slash_all(interaction: discord.Interaction, user: discord.Member | None = None,
+                          page: app_commands.Range[int, 1] = 1):
+    embed, view = quotes_page(interaction.guild.id, page, user)
+    if embed is None:
+        await respond(interaction, show_random_quote(interaction.guild, user))
+        return
+    await interaction.response.send_message(embed=embed, view=view or discord.utils.MISSING, allowed_mentions=NO_PINGS)
 
 
 @quote_slash.command(name="show", description="Show a quote by its number.")

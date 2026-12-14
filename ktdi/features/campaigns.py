@@ -132,6 +132,8 @@ class Reminder:
     next_run: str
     created_by: int
     lead_minutes: int
+    pinged_game: str | None  # The session the last ping was for
+
 
     @property
     def schedule(self) -> reminders.Schedule:
@@ -151,9 +153,15 @@ class Reminder:
         """The start time the next ping is for."""
         return self.next_run_at + self.lead
 
+    def upcoming_game(self, now: datetime) -> datetime:
+        """The next session to happen. Usually the one the next ping is for, but once a session's ping has gone out the
+        loop moves on to next week's, so during the countdown it's the one just pinged."""
+        pinged = datetime.fromisoformat(self.pinged_game) if self.pinged_game else None
+        return pinged if pinged and pinged > now else self.next_game_at
+
 
 REMINDER_COLUMNS = ("id, guild_id, alias_key, channel_id, message_id, days, time, every_weeks, anchor, next_run, "
-                    "created_by, lead_minutes")
+                    "created_by, lead_minutes, pinged_game")
 
 
 def get_reminder(guild_id: int, alias: str) -> Reminder | None:
@@ -205,9 +213,11 @@ def update_reminder_schedule(reminder_id: int, schedule: reminders.Schedule, anc
     db.conn.commit()
 
 
-def set_next_run(reminder_id: int, next_run: datetime) -> None:
-    db.conn.execute("UPDATE campaign_reminders SET next_run = ? WHERE id = ?",
-                    (next_run.isoformat(timespec="seconds"), reminder_id))
+def set_next_run(reminder_id: int, next_run: datetime, pinged_game: datetime | None = None) -> None:
+    """On to the next ping; pinged_game is the session the last one was for (None to forget it)."""
+    db.conn.execute("UPDATE campaign_reminders SET next_run = ?, pinged_game = ? WHERE id = ?",
+                    (next_run.isoformat(timespec="seconds"),
+                     pinged_game.isoformat(timespec="seconds") if pinged_game else None, reminder_id))
     db.conn.commit()
 
 
@@ -630,17 +640,18 @@ async def campaign_skip(ctx: commands.Context, *, alias: str):
     campaign, reminder = found
     tz = config.REMINDER_TIMEZONE
     schedule = reminder.schedule
-    upcoming = reminder.next_game_at.astimezone(tz)
+    upcoming = reminder.upcoming_game(datetime.now(timezone.utc)).astimezone(tz)  # Tonight's, mid-countdown
     if schedule.every_weeks > 1:
         # Push the whole fortnightly cadence back a week, so it stays in step after the skipped week.
         moved = datetime.combine(upcoming.date() + timedelta(days=7), upcoming.time(), tzinfo=tz)
         next_run, anchor = moved.astimezone(timezone.utc) - reminder.lead, moved.date()
         note = "The fortnightly schedule carries on from there."
     else:
-        next_run = reminders.next_occurrence(schedule, reminder.next_game_at, tz) - reminder.lead
+        next_run = reminders.next_occurrence(schedule, upcoming, tz) - reminder.lead
         anchor = date.fromisoformat(reminder.anchor)
         note = "Back to normal after that."
     update_reminder_schedule(reminder.id, schedule, anchor, next_run, reminder.lead_minutes)
+    set_next_run(reminder.id, next_run)  # The skipped session's ping is forgotten: skip again means the next one
     log.info("[%s] %s skipped a reminder for %r", ctx.guild.name, ctx.author, campaign.alias)
     await tell_subscribers(
         ctx, reminder,
@@ -809,7 +820,8 @@ async def reminder_loop():
             # Otherwise on to the next occurrence, so a failure can't cause repeated pings.
             if not again and get_reminder(reminder.guild_id, reminder.alias_key):
                 anchor = date.fromisoformat(reminder.anchor)
-                set_next_run(reminder.id, next_ping(reminder.schedule, now, reminder.lead, anchor))
+                set_next_run(reminder.id, next_ping(reminder.schedule, now, reminder.lead, anchor),
+                             pinged_game=reminder.next_game_at)  # Still to come until it starts: /campaign skip
 
 
 @reminder_loop.before_loop
@@ -843,7 +855,8 @@ def help_sections() -> list[tuple[str, str, set[str]]]:
             f"• Times are {config.REMINDER_TIMEZONE.key} time; summer time is handled."
         ), {"remind", "unremind"}),
         ("🗓️ When the game moves", (
-            "• `/campaign skip`: skip the next session, and everyone with a 🔔 is pinged that it's off. Fortnightly "
+            "• `/campaign skip`: skip the next session (during its countdown, the one about to start), and everyone "
+            "with a 🔔 is pinged that it's off. Fortnightly "
             "games shift a week and carry on from there. A `reschedule` that moves the game pings them too.\n"
             "• `/campaign reschedule change:next 26 oct`: the next session is on that date (a fortnightly "
             "schedule counts from it).\n"

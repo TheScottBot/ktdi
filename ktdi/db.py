@@ -82,6 +82,8 @@ SCHEMA = [
         anchor      TEXT NOT NULL,     -- a date in an "on" week, for fortnightly schedules
         next_run    TEXT NOT NULL,     -- when the next ping goes out (start time minus lead_minutes), ISO 8601 UTC
         created_by  INTEGER NOT NULL,
+        lead_minutes INTEGER NOT NULL DEFAULT 0,
+        pinged_game TEXT,              -- the session the last ping was for (UTC): until it starts, it's the next one
         UNIQUE (guild_id, alias_key)
     )
     """,
@@ -531,6 +533,9 @@ def _upgrade() -> None:
     # How many minutes before the start time to ping. Existing reminders get 0 (ping at the time given).
     if "lead_minutes" not in _columns("campaign_reminders"):
         conn.execute("ALTER TABLE campaign_reminders ADD COLUMN lead_minutes INTEGER NOT NULL DEFAULT 0")
+    # The session the last ping was for, so skipping during its countdown skips it (not next week's).
+    if "pinged_game" not in _columns("campaign_reminders"):
+        conn.execute("ALTER TABLE campaign_reminders ADD COLUMN pinged_game TEXT")
     # Who /whospray asks, per server. Unset until someone chooses.
     if "whospray_user_id" not in _columns("guild_settings"):
         conn.execute("ALTER TABLE guild_settings ADD COLUMN whospray_user_id INTEGER")

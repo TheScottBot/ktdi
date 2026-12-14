@@ -202,6 +202,43 @@ def test_weekly_skip(game):
     assert sessions(2) == ["Mon 05 Oct 19:00", "Mon 12 Oct 19:00"]
 
 
+def test_skipping_during_the_countdown_skips_that_session(game, bot):
+    """The ping's gone out (and the loop's moved on to next week's), but the game hasn't started: skipping now means
+    this session, not next week's."""
+    remind("wednesdays at 1900, 15 minutes before")
+    due = current().next_run_at
+    game.set(due + timedelta(seconds=20))
+    run(c.reminder_loop.coro())  # The ping for Wed 30 Sep goes out
+    assert local(current().next_run_at) == "Wed 07 Oct 18:45"
+    game.set(due + timedelta(minutes=5))  # The countdown: 10 minutes to go
+    ctx = Ctx(SCOTT)
+    run(c.campaign_skip.callback(ctx, alias="Game"))
+    assert "Wed 30 Sep" in ctx.last.content
+    assert sessions(2) == ["Wed 07 Oct 19:00", "Wed 14 Oct 19:00"]  # Next week's is still on
+    run(c.campaign_skip.callback(Ctx(SCOTT), alias="Game"))  # Skipping again now does mean next week's
+    assert sessions(2) == ["Wed 14 Oct 19:00", "Wed 21 Oct 19:00"]
+
+
+def test_skipping_a_fortnightly_game_during_its_countdown(game, bot):
+    remind("every other wednesday at 1900 from 30 sep, 15 minutes before")
+    due = current().next_run_at
+    game.set(due + timedelta(seconds=20))
+    run(c.reminder_loop.coro())
+    game.set(due + timedelta(minutes=5))
+    run(c.campaign_skip.callback(Ctx(SCOTT), alias="Game"))
+    assert sessions(2) == ["Wed 07 Oct 19:00", "Wed 21 Oct 19:00"]  # A week on from tonight's, and fortnightly after
+
+
+def test_once_the_game_has_started_skip_means_the_next_one(game, bot):
+    remind("wednesdays at 1900, 15 minutes before")
+    due = current().next_run_at
+    game.set(due + timedelta(seconds=20))
+    run(c.reminder_loop.coro())
+    game.set(due + timedelta(minutes=30))  # It started a quarter of an hour ago
+    run(c.campaign_skip.callback(Ctx(SCOTT), alias="Game"))
+    assert sessions(1) == ["Wed 14 Oct 19:00"]
+
+
 def test_reschedule_keeps_subscribers_and_message(game):
     message_id = remind("every other monday at 7pm from 19 oct").id
     react(True, message_id, DAVE.id)
