@@ -64,8 +64,8 @@ Most old books are asked on their shelf (`/words book:devils`), and still typed 
 
 ### [🐉 Beasts & magic](docs/COMMANDS.md#beasts-and-magic)
 The shelves of natural history, folklore and magic, Pliny, omens and witches.
-- `nature`: natural history, with `bestiary` (Topsell's beasts, 1607), `pseudodoxia` (Browne's vulgar errors, 1646)
-  and `wonder` (Ten Thousand Wonderful Things, c. 1860)
+- `nature`: natural history, with `bestiary` (Topsell's beasts, 1607), `pseudodoxia` (Browne's vulgar errors, 1646),
+  `wonder` (Ten Thousand Wonderful Things, c. 1860) and `lyell` (cave finds and Neanderthals: the Antiquity of Man, 1863)
 - `folklore`: with `goblin` (Welsh fairies and ghosts, 1880) and `flowermeaning` (the language of flowers, 1851)
 - `esoteric`: magic, with `secrets` (the Boke of Secretes, 1560), `dream` (what your dream foretells, 1901),
   `gemlore` (precious stones, 1913), `talisman` (talismans and star signs, 1922) and `magicsquare` (Agrippa's

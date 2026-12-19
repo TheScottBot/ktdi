@@ -28,6 +28,7 @@ FEATURES = [
     "ktdi.features.melancholy",
     "ktdi.features.pliny",
     "ktdi.features.pseudodoxia",
+    "ktdi.features.lyell",
     "ktdi.features.bestiary",
     "ktdi.features.secrets",
     "ktdi.features.wonder",

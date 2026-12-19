@@ -218,9 +218,10 @@ class Shelf:
 
 SHELVES = {  # The command for each, and what's on it; every old book is on at least one (tests/test_lore.py)
     "nature": Shelf(
-        "🦉", "Natural history", "Pliny, Browne, Topsell's beasts and Culpeper's plants",
-        "Pliny, Browne's vulgar errors, Topsell's beasts, Culpeper's plants and the Victorian wonders",
-        "dragons, elephants, the moon, eels or the mandrake", "🐉 Beasts & magic"),
+        "🦉", "Natural history", "Pliny, Browne, Topsell's beasts, Culpeper's plants and cave finds",
+        "Pliny, Browne's vulgar errors, Topsell's beasts, Culpeper's plants, the Victorian wonders and Lyell's "
+        "Antiquity of Man (cave finds, flint axes, Neanderthals and mammoths)",
+        "dragons, elephants, the moon, eels, the mandrake or Neanderthals", "🐉 Beasts & magic"),
     "folklore": Shelf(
         "🧚", "Folklore", "goblins, superstitions, flowers and old sayings",
         "Welsh goblins, everyday superstitions, the language of flowers, the almanac, weather sayings and the "

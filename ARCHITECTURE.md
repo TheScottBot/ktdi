@@ -92,6 +92,7 @@ ktdi/
 │   ├── melancholy.py  !melancholy (on /household): a passage of Burton's Anatomy of Melancholy (1621) on a topic, or at random
 │   ├── pliny.py       /pliny: a chapter of Pliny's Natural History (AD 77) on a topic, or at random
 │   ├── pseudodoxia.py !pseudodoxia (on /nature): a chapter of Browne's Pseudodoxia Epidemica (1646) on a topic, or at random
+│   ├── lyell.py       !lyell (on /nature): a passage of Lyell's Antiquity of Man (1863) on a topic, or at random
 │   ├── bestiary.py    !bestiary (on /nature): a passage of Topsell's beasts (1607) and serpents (1608) on a beast, or at random
 │   ├── lore.py        /lore: one search across every old book's OLD_BOOK, an entry from each, side by side,
 │                      and the shelf commands (/nature, /folklore, /esoteric, /words, /household): the same on one
@@ -231,6 +232,9 @@ ktdi/
     │                  paragraphs or runs (part.chapter.paragraph), each with a title and other names; a
     │                  passage citing a plate shows it (talisman_build.PLATES: the ones that may be shown)
     ├── roman.py       Roman numerals to numbers (/pliny's books, !pseudodoxia's chapters)
+    ├── lyell.json     !lyell's excerpts (Lyell, Antiquity of Man, Gutenberg), built by tools/lyell_build.py from
+    │                  lyell_curation.json, which lists them word for word under the book's own section headings;
+    │                  the build checks each is in its section (Rastall's 1914 notes left out)
     ├── melancholy.json  !melancholy's excerpts (Burton, Gutenberg), built by tools/melancholy_build.py from
     │                  melancholy_curation.json, which lists them word for word; the build checks each is in the book
     │                  (footnote marks, escaped Greek and Unicode forms aside) and works out the words a link can find
