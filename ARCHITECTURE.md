@@ -222,7 +222,8 @@ ktdi/
     ├── bread.json /bread's questions, built by tools/bread_build.py: from the books (a lost word's,
     │                  a bit of slang's, a Bierce definition's, a phrase's or a flower's first sense, with three
     │                  other entries' as the wrong answers) and hand-written scenarios (etiquette, Hone's
-    │                  customs, omens), each checked against its passage. bread_curation.json: what was
+    │                  customs, omens, Lyell's cave finds), each checked against its passage, its note quoting it;
+    │                  and modern facts ("origins"), each with its own source and link. bread_curation.json: what was
     │                  left out (every built question was read; leave_out's answers aren't offered as wrong
     │                  ones either, not_asked's are) and the scenarios
     ├── crust.json     Crust's cards (a theme and eight words from /bread's reviewed ones), built by

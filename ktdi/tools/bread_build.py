@@ -1,17 +1,25 @@
-"""Builds ktdi/lib/bread.json, the questions for /bread, from the old books the bot already has.
+"""Builds ktdi/lib/bread.json, the questions for /bread, from the old books the bot already has, and a few modern
+facts.
 
     python -m ktdi.tools.bread_build
 
-Two kinds of question, both from books already curated (so nothing here is new to the bot):
+Three kinds of question. Two come from books already curated (so nothing in them is new to the bot):
 
 - Built from the books: what a lost word (Mackay), a bit of 1811 slang (Grose), a Bierce definition, a Brewer phrase or
   a flower (Dumont) meant. The right answer is the entry's own meaning, cut to its first sense; the three wrong ones
   are other entries' meanings from the same book, of about the same length, so they sound right too. Only entries
   with a short, clear meaning that doesn't give the word away make a question.
 - Scenarios, written by hand from a passage ("If you were a Victorian gentleman passing a lady you'd met once, what
-  would you do?"): in ktdi/lib/bread_curation.json's "scenarios", each with the book, the passage it's from, the
-  answer the book gives, three wrong answers and (optionally) a note for the findings. The build checks each one's
-  passage is in its book.
+  would you do?", or what Lyell's road-mender pulled out of a rabbit hole at Aurignac): in
+  ktdi/lib/bread_curation.json's "scenarios", each with the book, the passage it's from, the answer the book gives,
+  three wrong answers and (optionally) a note for the findings: the passage's own words. The build checks each one's
+  passage is in its book, and its note in its passage.
+
+And a third, for what no old book could know: modern facts ("origins": human evolution, the Hobbit, Neanderthal
+burials, the painted caves), in bread_curation.json's "modern", each written by hand with its kind, the answer,
+three wrong answers, a note in our own words, and a source and link that were read to check it (a museum, the
+journal, Britannica). Modern science moves on, so each was checked when it was added (its "checked" says how and
+when), and contested claims are asked as claims ("if the dates are right").
 
 bread_curation.json's "leave_out" names built questions (by id, with why) that don't make a fair question, or
 break a house rule, from reading every one; their answers aren't offered as wrong ones either. Anything that
@@ -149,16 +157,19 @@ def from_the_books(leave_out: set[str] = frozenset(), not_asked: set[str] = froz
 
 def scenario_passages() -> dict[str, dict[str, tuple[str, str, str]]]:
     """The passages scenarios can come from, by book and key: (text, link, source). Keys: an etiquette rule's number
-    in etiquette.json ("12"), an omen's key ("3.5.2"), an almanac passage's day and number ("10-31:0")."""
+    in etiquette.json ("12"), an omen's key ("3.5.2"), an almanac passage's day and number ("10-31:0"), a Lyell
+    passage's anchor (the words its link finds it by, which stay put when passages are added or taken out)."""
     from ktdi.lib import links
-    from ktdi.features import almanac, etiquette, omen
+    from ktdi.features import almanac, etiquette, lyell, omen
 
     rules = {str(i): (r["text"], links.gutenberg(etiquette.BOOKS[r["book"]][1], r["text"]), etiquette.BOOKS[r["book"]][0])
              for i, r in enumerate(etiquette.RULES)}
     omens = {o["key"]: (o["text"], omen.url(o), omen.SOURCE) for o in omen.OMENS}
     days = {f"{day}:{n}": (p["text"], almanac.url(p), almanac.SOURCE)
             for day, entry in almanac.DAYS.items() for n, p in enumerate(entry.get("passages", []))}
-    return {"etiquette": rules, "omen": omens, "almanac": days}
+    excerpts = {p["anchor"]: (p["text"], lyell.url(p), lyell.SOURCE) for p in lyell.PASSAGES}
+    assert len(excerpts) == len(lyell.PASSAGES), "two Lyell passages with one anchor"
+    return {"etiquette": rules, "omen": omens, "almanac": days, "lyell": excerpts}
 
 
 def scenarios(curation: dict) -> list[dict]:
@@ -169,9 +180,26 @@ def scenarios(curation: dict) -> list[dict]:
         found = passages[s["book"]].get(s["entry"])
         assert found, f"{s['id']}: no {s['book']} passage {s['entry']!r}"
         assert len(s["wrong"]) == 3 and s["answer"] not in s["wrong"], s["id"]
-        _, link, source = found
+        text, link, source = found
+        assert " ".join(s.get("note", "").split()) in " ".join(text.split()), f"{s['id']}: its note isn't the book's"
         questions.append({"id": s["id"], "kind": s["book"], "question": s["question"], "answer": s["answer"],
                           "wrong": s["wrong"], "source": source, "link": link, "note": s.get("note")})
+    return questions
+
+
+MODERN_KINDS = {"origins"}  # Kinds of modern-fact question; each is its own kind, picked as often as a book
+
+
+def modern(curation: dict) -> list[dict]:
+    """The modern-fact questions, each with its own source and link, as written."""
+    questions = []
+    for q in curation.get("modern", []):
+        assert q["kind"] in MODERN_KINDS and q["id"].startswith(q["kind"] + ":"), q["id"]
+        options = [q["answer"], *q["wrong"]]
+        assert len(q["wrong"]) == 3 and len({o.lower() for o in options}) == 4, q["id"]
+        assert q["source"] and q["link"].startswith("https://") and q.get("checked"), q["id"]
+        questions.append({key: q.get(key) for key in ("id", "kind", "question", "answer", "wrong", "source", "link",
+                                                      "note")})
     return questions
 
 
@@ -179,7 +207,7 @@ def build() -> dict:
     curation = json.loads(CURATION.read_text(encoding="utf-8")) if CURATION.exists() else {}
     leave_out = set(curation.get("leave_out", {}))  # id: why
     not_asked = set(curation.get("not_asked", {}))  # id: why (a wrong answer it drew is arguably right too...)
-    questions = from_the_books(leave_out, not_asked) + scenarios(curation)
+    questions = from_the_books(leave_out, not_asked) + scenarios(curation) + modern(curation)
     ids = [q["id"] for q in questions]
     assert len(ids) == len(set(ids)), "two questions with one id"
     return {"_about": "The questions for /bread (How well do you 🍞?), built by ktdi/tools/bread_build.py from "

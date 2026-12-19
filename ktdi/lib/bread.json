@@ -37492,6 +37492,1014 @@
    "source": "Robert Means Lawrence, The Magic of the Horse-shoe (1898)",
    "link": "https://www.gutenberg.org/cache/epub/57411/pg57411-images.html#:~:text=It%20is%20a%20Bohemian%20superstition%20that%20a%20horse%20sees%20everything",
    "note": "It is a Bohemian superstition that a horse sees everything magnified tenfold, and that this is the reason why the noble animal submits to being led by a little child."
+  },
+  {
+   "id": "lyell:aurignac-rabbits",
+   "kind": "lyell",
+   "question": "It's 1852, near Aurignac in the south of France. A road-mender sees rabbits bolt into a hole in a bank, and reaches in after them. What does he pull out?",
+   "answer": "A human bone",
+   "wrong": [
+    "A flint axe",
+    "A cave bear's tooth",
+    "A carved reindeer antler"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=In%20that%20year%20a%20labourer%20named%20Bonnemaison%2C%20employed%20in%20repairing",
+   "note": "On reaching as far into the opening as the length of his arm, he drew out, to his surprise, one of the long bones of the human skeleton"
+  },
+  {
+   "id": "lyell:aurignac-reburied",
+   "kind": "lyell",
+   "question": "The Aurignac road-mender found a vault of human bones in 1852. What did the town's mayor do with them?",
+   "answer": "Had them all reburied in the parish cemetery",
+   "wrong": [
+    "Sent them to a museum in Paris",
+    "Had the vault sealed up again",
+    "Sold them to a collector in Toulouse"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=Having%20removed%20this%2C%20he%20discovered%20on%20the%20other%20side%20of",
+   "note": "Dr. Amiel, the Mayor, ordered all the bones to be taken out and reinterred in the parish cemetery."
+  },
+  {
+   "id": "lyell:aurignac-future-state",
+   "kind": "lyell",
+   "question": "The Aurignac vault had a funeral-feast hearth at its door and grave gifts inside. What did Lyell think it showed about its people?",
+   "answer": "That they believed in a life after death",
+   "wrong": [
+    "That they had learned to farm",
+    "That they kept dogs as pets",
+    "That they could count to ten"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=we%20have%20here%20before%20us%20at%20the%20northern%20base%20of",
+   "note": "we have at last succeeded in tracing back the sacred rites of burial, and, more interesting still, a belief in a future state, to times long anterior to those of history and tradition."
+  },
+  {
+   "id": "lyell:massat-shading",
+   "kind": "lyell",
+   "question": "A bear's head carved on a stag's horn turned up in the cave of Massat. What did M. Lartet think it might be the earliest known example of?",
+   "answer": "Lines used to express shading",
+   "wrong": [
+    "A signature",
+    "A map",
+    "Writing"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=Among%20the%20Savigne%20articles%2C%20there%20is%20the%20bone%20of%20a",
+   "note": "In this figure we see, says M. Lartet, what may perhaps be the earliest known example of lines used to express shading."
+  },
+  {
+   "id": "lyell:neanderthal-workmen",
+   "kind": "lyell",
+   "question": "Workmen cleared the loam out of a small cave in the Neanderthal valley, near Düsseldorf, and found a skeleton. What became of most of it?",
+   "answer": "They scattered and lost it, keeping only the larger bones",
+   "wrong": [
+    "It went to a travelling show",
+    "It was ground up for fertiliser",
+    "It was reburied where it lay"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=From%20a%20printed%20letter%20of%20Dr.%20Fuhlrott%20we%20learn%20that",
+   "note": "It is supposed that the skeleton was complete, but the workmen, ignorant of its value, scattered and lost most of the bones, preserving only the larger ones."
+  },
+  {
+   "id": "lyell:neanderthal-bonn",
+   "kind": "lyell",
+   "question": "When the Neanderthal skull was first shown at a scientific meeting in Bonn in 1857, what did some naturalists doubt?",
+   "answer": "Whether it was truly human",
+   "wrong": [
+    "Whether it was really old",
+    "Whether it came from Germany",
+    "Whether it was one skull or two"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=When%20the%20skull%20and%20other%20parts%20of%20the%20skeleton%20were",
+   "note": "When the skull and other parts of the skeleton were first exhibited at a German scientific meeting at Bonn, in 1857, some doubts were expressed by several naturalists, whether it was truly human."
+  },
+  {
+   "id": "lyell:schmerling-rope",
+   "kind": "lyell",
+   "question": "How did Dr Schmerling get into the Engis cave near Liège, day after day in the 1830s?",
+   "answer": "Let down on a rope tied to a tree",
+   "wrong": [
+    "Through a well in a farmyard",
+    "By boat along an underground river",
+    "Down a ladder the quarrymen left"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=To%20be%20let%20down%2C%20as%20Schmerling%20was%2C%20day%20after%20day",
+   "note": "To be let down, as Schmerling was, day after day, by a rope tied to a tree, so as to slide to the foot of the first opening of the Engis cave"
+  },
+  {
+   "id": "lyell:schmerling-quarried",
+   "kind": "lyell",
+   "question": "Lyell went back to Schmerling's caves near Liège in 1860. What had happened to the caves of Engis, Chokier and Goffontaine?",
+   "answer": "Quarried away for building and lime-making",
+   "wrong": [
+    "Flooded by the Meuse",
+    "Opened to tourists",
+    "Walled up by the landowner"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=In%201860%2C%20when%20I%20revisited%20Liege%2C%20twenty%2Dsix%20years%20after%20my",
+   "note": "The calcareous stone, in the heart of which the cavities once existed, had been quarried away, and removed bodily for building and lime-making."
+  },
+  {
+   "id": "lyell:engis-mammoth-tooth",
+   "kind": "lyell",
+   "question": "In the Engis cave near Liège, a human skull was found embedded right beside what?",
+   "answer": "A mammoth's tooth",
+   "wrong": [
+    "A bronze sword",
+    "A Roman coin",
+    "A pot of burnt grain"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=In%20the%20Engis%20cavern%2C%20distant%20about%20eight%20miles%20to%20the",
+   "note": "The skull of one of these, that of a young person, was embedded by the side of a mammoth's tooth."
+  },
+  {
+   "id": "lyell:brixham-found",
+   "kind": "lyell",
+   "question": "How was the Brixham cave in Devon, with its flint knives under the bones, first found?",
+   "answer": "Its roof was broken through in quarrying",
+   "wrong": [
+    "A dog chased a fox into it",
+    "A storm washed out its mouth",
+    "Fishermen saw it from the sea"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=The%20discovery%20of%20the%20existence%20of%20this%20suite%20of%20caverns",
+   "note": "The discovery of the existence of this suite of caverns near the sea at Brixham was made accidentally by the roof of one of them being broken through in quarrying."
+  },
+  {
+   "id": "lyell:brixham-bear",
+   "kind": "lyell",
+   "question": "At Brixham, a cave bear's leg lay with every bone in place, among flint tools. What did Lyell conclude?",
+   "answer": "That people were there before the cave bear",
+   "wrong": [
+    "That the bones had washed in from elsewhere",
+    "That bears had used the flints",
+    "That the flints were dropped centuries later"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=Every%20bone%20was%20in%20its%20natural%20place%2C%20the%20femur%2C%20tibia",
+   "note": "the bear lived after the flint tools were manufactured, or in other words, that Man in this district preceded the cave-bear."
+  },
+  {
+   "id": "lyell:prestwich-hatchet",
+   "kind": "lyell",
+   "question": "What finally settled the doubts of English geologists about the flint hatchets of the Somme, in 1859?",
+   "answer": "Prestwich dug one out of undisturbed gravel himself",
+   "wrong": [
+    "A chemist proved the flint's age",
+    "One turned up inside a mammoth's skull",
+    "A workman owned up to making them"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=Dr.%20Falconer%2C%20after%20aiding%20in%20the%20investigations%20above%20alluded%20to",
+   "note": "succeeded in dissipating all doubts from the minds of his geological friends by extracting, with his own hands, from a bed of undisturbed gravel, at St. Acheul, a well-shaped flint hatchet."
+  },
+  {
+   "id": "lyell:somme-fraud",
+   "kind": "lyell",
+   "question": "Boucher de Perthes found flint tools among mammoth bones in the Somme gravels. Why did some refuse to believe them at first?",
+   "answer": "They suspected the workmen made them to sell",
+   "wrong": [
+    "They were the wrong kind of stone",
+    "They were far too finely made",
+    "Nobody believed in mammoths"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=But%20the%20scientific%20world%20had%20no%20faith%20in%20the%20statement",
+   "note": "others suspected frauds on the part of the workmen, who might have fabricated them for sale"
+  },
+  {
+   "id": "lyell:rigollot",
+   "kind": "lyell",
+   "question": "Dr Rigollot of Amiens was the greatest sceptic of the Somme flint tools. What changed his mind?",
+   "answer": "He looked in the gravel near Amiens and found them himself",
+   "wrong": [
+    "A letter from Darwin",
+    "His own workmen showed him how they were made",
+    "A flint stuck in a rhinoceros bone"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=No%20one%20was%20more%20sceptical%20than%20the%20late%20eminent%20physician",
+   "note": "There, accordingly, at a distance of about 30 miles from Abbeville, he immediately found abundance of similar flint implements"
+  },
+  {
+   "id": "lyell:sheffield-whittle",
+   "kind": "lyell",
+   "question": "Professor Ramsay said the flint hatchets of Amiens and Abbeville were as clearly works of art as any what?",
+   "answer": "Sheffield whittle",
+   "wrong": [
+    "Wedgwood teapot",
+    "Roman coin",
+    "Birmingham button"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=Respecting%20the%20authenticity%20of%20the%20tools%20as%20works%20of%20art",
+   "note": "the flint hatchets of Amiens and Abbeville seem to me as clearly works of art as any Sheffield whittle."
+  },
+  {
+   "id": "lyell:somme-no-bones",
+   "kind": "lyell",
+   "question": "Hundreds of flint tools came out of the old Somme gravels, among thousands of animal bones. How many human bones, by 1863?",
+   "answer": "Not one, not even a tooth",
+   "wrong": [
+    "Two skulls",
+    "One jawbone",
+    "A whole skeleton"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=It%20is%20naturally%20a%20matter%20of%20no%20small%20surprise%20that",
+   "note": "they have been unable to detect among them one fragment of a human skeleton, not even a tooth."
+  },
+  {
+   "id": "lyell:hoxne-ruts",
+   "kind": "lyell",
+   "question": "In 1797 John Frere described flint weapons from a brick-pit at Hoxne in Suffolk. What had the brick-maker been doing with them?",
+   "answer": "Tipping them by the basketful into the road's ruts",
+   "wrong": [
+    "Selling them as gunflints",
+    "Building them into a garden wall",
+    "Using them to strike lights"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=evidently%20weapons%20of%20war%2C%20fabricated%20and%20used%20by%20a%20people",
+   "note": "he had emptied baskets full of them into the ruts of the adjoining road."
+  },
+  {
+   "id": "lyell:gower-hippo",
+   "kind": "lyell",
+   "question": "Teeth of which animal turned up in a cave on Gower in South Wales, where there's barely a stream today?",
+   "answer": "Hippopotamus",
+   "wrong": [
+    "Crocodile",
+    "Giraffe",
+    "Walrus"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=Cliff%2C%20teeth%20of%20several%20individuals%20of%20Hippopotamus%20major%2C%20both%20young",
+   "note": "In a cavernous fissure called the Raven's Cliff, teeth of several individuals of Hippopotamus major, both young and old, were found"
+  },
+  {
+   "id": "lyell:bosco-antlers",
+   "kind": "lyell",
+   "question": "How many reindeer antlers did Colonel Wood take out of Bosco's Den, a fissure on Gower?",
+   "answer": "A thousand",
+   "wrong": [
+    "Three",
+    "Forty",
+    "Ten thousand"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=Den%2C%20no%20less%20than%20one%20thousand%20antlers%20of%20the%20reindeer",
+   "note": "From one fissure, called Bosco's Den, no less than one thousand antlers of the reindeer"
+  },
+  {
+   "id": "lyell:hippo-swim",
+   "kind": "lyell",
+   "question": "How did Lyell think hippopotamuses could have reached the Thames and the Severn?",
+   "answer": "Swimming north along the coasts in summer",
+   "wrong": [
+    "Floating on rafts of ice",
+    "Brought by the Romans for the games",
+    "Walking up the rivers from Italy"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=The%20geologist%2C%20therefore%2C%20may%20freely%20speculate%20on%20the%20time%20when",
+   "note": "Others may have swum in a few summer days from rivers in the south of Spain or France to the Somme, Thames, or Severn"
+  },
+  {
+   "id": "lyell:meilen-dredging",
+   "kind": "lyell",
+   "question": "The Swiss lake-dwellings were first noticed in the dry winter of 1853–54. How?",
+   "answer": "Villagers dredging up mud to make land found piles and axes",
+   "wrong": [
+    "Skaters saw houses through the ice",
+    "A drained lake showed whole streets",
+    "A fisherman's net brought up a canoe"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=The%20Swiss%20lake%2Ddwellings%20seem%20first%20to%20have%20attracted%20attention%20during",
+   "note": "During these dredging operations they discovered a number of wooden piles deeply driven into the bed of the lake, and among them a great many hammers, axes, celts, and other instruments."
+  },
+  {
+   "id": "lyell:lake-dwellers-bread",
+   "kind": "lyell",
+   "question": "What did Professor Heer find among the remains of the oldest Swiss lake-dwellings?",
+   "answer": "Wheat, barley and flat round cakes of bread",
+   "wrong": [
+    "Rice, millet and beer jars",
+    "Honey, hazelnuts and cheese",
+    "Apples, plums and wine"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=At%20Wangen%20near%20Stein%2C%20on%20the%20Lake%20of%20Constance%2C%20another",
+   "note": "Professor Heer has recognised lumps of carbonised wheat, Triticum vulgare, and grains of another kind, T. dicoccum, and barley, Hordeum distichum, and flat round cakes of bread"
+  },
+  {
+   "id": "lyell:kitchen-middens",
+   "kind": "lyell",
+   "question": "What do the Danes call the stone-age heaps of shells, bones and flint tools along their coasts?",
+   "answer": "Kitchen-middens",
+   "wrong": [
+    "Shore-barrows",
+    "Troll-hills",
+    "Fishers' cairns"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=Scattered%20all%20through%20them%20are%20flint%20knives%2C%20hatchets%2C%20and%20other",
+   "note": "Such accumulations are called by the Danes, Kjokkenmodding, or \"kitchen-middens.\""
+  },
+  {
+   "id": "lyell:danish-forests",
+   "kind": "lyell",
+   "question": "Danish peat shows three trees taking over from one another through the ages of stone, bronze and iron. In what order?",
+   "answer": "Scotch fir, then oak, then beech",
+   "wrong": [
+    "Oak, then beech, then Scotch fir",
+    "Beech, then oak, then Scotch fir",
+    "Scotch fir, then beech, then oak"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=At%20the%20time%20when%20many%20wild%20quadrupeds%20and%20birds%20were",
+   "note": "The pine, or Scotch fir, buried in the oldest peat, gave place at length to the oak, and the oak, after flourishing for ages, yielded in its turn to the beech"
+  },
+  {
+   "id": "lyell:bronze-tin",
+   "kind": "lyell",
+   "question": "Why did making the first bronze tools show 'no small sagacity', by Lyell's account?",
+   "answer": "Tin is scarce and never found pure",
+   "wrong": [
+    "Copper melts only in a volcano",
+    "Bronze must cool for a year",
+    "It needs iron tools to work"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=M.%20Morlot%2C%20to%20whom%20we%20are%20indebted%20for%20a%20masterly",
+   "note": "tin is not only scarce but never occurs native."
+  },
+  {
+   "id": "lyell:glasgow-canoes",
+   "kind": "lyell",
+   "question": "Seventeen ancient canoes were dug out of the estuary silt of the Clyde. Where were five of them?",
+   "answer": "Under the streets of Glasgow",
+   "wrong": [
+    "Beneath Edinburgh Castle",
+    "In a peat bog on Skye",
+    "On the top of Ben Lomond"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=Mr.%20John%20Buchanan%2C%20a%20zealous%20antiquary%2C%20writing%20in%201855%2C%20informs",
+   "note": "Five of them lay buried in silt under the streets of Glasgow"
+  },
+  {
+   "id": "lyell:clyde-cork",
+   "kind": "lyell",
+   "question": "In the bottom of one ancient Clyde canoe there was a plug of cork. Why was that worth remarking?",
+   "answer": "Cork could only have come from Spain, France or Italy",
+   "wrong": [
+    "It proved the canoe was Roman",
+    "It had a name carved on it",
+    "Cork trees were thought to be new"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=Two%20of%20them%20were%20built%20of%20planks%2C%20one%20of%20the",
+   "note": "a plug of cork, which, as Mr. Geikie remarks, \"could only have come from the latitudes of Spain, Southern France, or Italy.\""
+  },
+  {
+   "id": "lyell:donegal-cabin",
+   "kind": "lyell",
+   "question": "What did Captain Mudge find 14 feet down in Drumkellin bog, Donegal, in 1833?",
+   "answer": "A two-storey log cabin",
+   "wrong": [
+    "A dugout canoe",
+    "A gold crown",
+    "A Viking ship"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=A%20careful%20description%20has%20been%20put%20on%20record%20by%20Captain",
+   "note": "It was 12 feet square and 9 feet high, being divided into two stories each 4 feet high."
+  },
+  {
+   "id": "lyell:marietta-mound",
+   "kind": "lyell",
+   "question": "How did Lyell get a minimum age for an Ohio earthwork mound at Marietta?",
+   "answer": "From a tree on it with 800 growth rings",
+   "wrong": [
+    "From coins buried inside it",
+    "From the tools of the men who built it",
+    "From the depth of soil on top"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=The%20only%20positive%20data%20as%20yet%20obtained%20for%20calculating%20the",
+   "note": "showed me where he had seen a tree growing on it, the trunk of which when cut down displayed eight hundred rings of annual growth."
+  },
+  {
+   "id": "lyell:language-thousand-years",
+   "kind": "lyell",
+   "question": "Lyell compared languages with species. By him, how long does a language last?",
+   "answer": "Never as long as a thousand years",
+   "wrong": [
+    "About fifty years",
+    "About ten thousand years",
+    "For ever, once it's written down"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=No%20language%20seems%20ever%20to%20last%20for%20a%20thousand%20years",
+   "note": "No language seems ever to last for a thousand years, whereas many a species seems to have endured for hundreds of thousands."
+  },
+  {
+   "id": "lyell:language-or-dialect",
+   "kind": "lyell",
+   "question": "Some said there were 4000 living languages, others 6000. Why the gap, by Lyell?",
+   "answer": "Nobody agrees what's a language and what's a dialect",
+   "wrong": [
+    "Half of them are unwritten",
+    "New ones are born every year",
+    "Many have no name of their own"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=In%20reply%20to%20this%20last%20question%2C%20the%20philologist%20might%20confess",
+   "note": "the learned are not agreed as to what constitutes a language as distinct from a dialect."
+  },
+  {
+   "id": "lyell:caucasus-seventy",
+   "kind": "lyell",
+   "question": "Strabo said how many languages were spoken in the Caucasus alone?",
+   "answer": "At least seventy",
+   "wrong": [
+    "Two",
+    "Twelve",
+    "Seven hundred"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=Strabo%20tells%20us%20that%20in%20his%20time%2C%20in%20the%20Caucasus",
+   "note": "Strabo tells us that in his time, in the Caucasus alone (a chain of mountains not longer than the Alps, and much narrower), there were spoken at least seventy languages."
+  },
+  {
+   "id": "lyell:if-dutch-died",
+   "kind": "lyell",
+   "question": "If Dutch were to die out, said Lyell, what would happen to English and German?",
+   "answer": "A wider gap would separate them",
+   "wrong": [
+    "They would merge into one",
+    "English would take its words",
+    "German would split in two"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=Between%20these%20dialects%2C%20which%20may%20be%20regarded%20as%20so%20many",
+   "note": "Thus, if Dutch should become a dead language, English and German would be separated by a wider gap."
+  },
+  {
+   "id": "lyell:humboldt-speech",
+   "kind": "lyell",
+   "question": "Lyell called it a profound saying of Humboldt's: \"Man is Man only by means of speech, but in order to invent speech he must be already…\" what?",
+   "answer": "…Man",
+   "wrong": [
+    "…a poet",
+    "…in company",
+    "…able to sing"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=When%20we%20had%20satisfied%20ourselves%20that%20all%20the%20existing%20languages",
+   "note": "\"Man is Man only by means of speech, but in order to invent speech he must be already Man.\""
+  },
+  {
+   "id": "lyell:penguin",
+   "kind": "lyell",
+   "question": "The naturalist Quatrefages said standing upright on two feet can't be what sets humans apart. Why not?",
+   "answer": "The penguin does it too",
+   "wrong": [
+    "Bears do it when they fight",
+    "Babies can't do it at first",
+    "Apes do it all the time"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=It%20is%20not%20by%20a%20vertical%20position%20on%20his%20feet",
+   "note": "It is not by a vertical position on his feet, the os sublime of Ovid, which he shares with the penguin"
+  },
+  {
+   "id": "lyell:dog-cat-parrot",
+   "kind": "lyell",
+   "question": "Which three animals, says the book, \"return love for our love and hatred for our hatred\"?",
+   "answer": "The dog, the cat and the parrot",
+   "wrong": [
+    "The horse, the dog and the elephant",
+    "The cat, the owl and the monkey",
+    "The dog, the horse and the crow"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=The%20dog%2C%20the%20cat%2C%20and%20the%20parrot%2C%20return%20love%20for",
+   "note": "The dog, the cat, and the parrot, return love for our love and hatred for our hatred."
+  },
+  {
+   "id": "lyell:brain-ratio",
+   "kind": "lyell",
+   "question": "Hugh Miller compared the brain with the spinal cord. What did he make the ratio in humans?",
+   "answer": "Twenty-three to one",
+   "wrong": [
+    "Two to one",
+    "Four to one",
+    "A hundred to one"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=The%20brain%2C%20which%20bears%20an%20average%20proportion%20to%20the%20spinal",
+   "note": "last of all there appeared a brain that averages as twenty-three to one--reasoning, calculating Man had come upon the scene."
+  },
+  {
+   "id": "lyell:bramble",
+   "kind": "lyell",
+   "question": "Is the bramble three species, or more? Bentham said three. How many did Babington say?",
+   "answer": "Thirty-seven",
+   "wrong": [
+    "One",
+    "Seven",
+    "Three hundred"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=Scarcely%20any%20two%20botanists%2C%20for%20example%2C%20can%20agree%20as%20to",
+   "note": "whether it ought to be regarded as constituting three species or thirty-seven. Mr. Bentham adopts the first alternative and Mr. Babington the second"
+  },
+  {
+   "id": "lyell:giraffe",
+   "kind": "lyell",
+   "question": "How did Lamarck explain the giraffe's long neck?",
+   "answer": "It stretched for high boughs until its neck grew longer",
+   "wrong": [
+    "The longer-necked survived lean seasons",
+    "It was bred by ancient Egyptians",
+    "It grew to see lions coming"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=Lamarck%2C%20when%20speculating%20on%20the%20origin%20of%20the%20long%20neck",
+   "note": "imagined that quadruped to have stretched himself up in order to reach the boughs of lofty trees, until by continued efforts and longing to reach higher he obtained an elongated neck."
+  },
+  {
+   "id": "lyell:ternate",
+   "kind": "lyell",
+   "question": "In 1858 an essay sent from Ternate reached Darwin with the same idea as his own. Who wrote it?",
+   "answer": "Alfred Russel Wallace",
+   "wrong": [
+    "Thomas Huxley",
+    "Joseph Hooker",
+    "Charles Lyell"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=Dr.%20Hooker%20and%20I%20had%20repeatedly%20urged%20him%20to%20publish",
+   "note": "until at length Mr. Alfred R. Wallace, who had been engaged for years in collecting and studying the animals of the East Indian archipelago, thought out independently for himself one of the most novel and important of Mr. Darwin's theories."
+  },
+  {
+   "id": "lyell:shell-dealer",
+   "kind": "lyell",
+   "question": "Why did a London shell dealer dread a good scientific monograph?",
+   "answer": "Species it called mere varieties stopped selling",
+   "wrong": [
+    "It gave away where to find shells",
+    "Collectors copied the pictures instead",
+    "It made rare shells common"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=Thirty%20years%20ago%20a%20great%20London%20dealer%20in%20shells%2C%20himself",
+   "note": "every reputed species pronounced to be a mere variety becoming from that time unsaleable."
+  },
+  {
+   "id": "lyell:greenland-ice",
+   "kind": "lyell",
+   "question": "How thick were the blocks of ice that Greenland's inland ice pushed out into the fjords?",
+   "answer": "1000 to 1500 feet",
+   "wrong": [
+    "About 15 feet",
+    "About 150 feet",
+    "About three miles"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=Through%20these%20the%20ice%20is%20now%20protruded%20in%20huge%20blocks",
+   "note": "Through these the ice is now protruded in huge blocks, several miles wide, and from 1000 to 1500 feet in height or thickness."
+  },
+  {
+   "id": "lyell:pierre-a-bot",
+   "kind": "lyell",
+   "question": "The Pierre à Bot, a boulder carried by ancient glaciers, sits above the lake of Neuchâtel. How big is it?",
+   "answer": "40 feet across",
+   "wrong": [
+    "4 feet across",
+    "400 feet across",
+    "As big as a barn"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=Their%20great%20size%20and%20angularity%2C%20after%20a%20journey%20of%20so",
+   "note": "is no less than 40 feet in diameter."
+  },
+  {
+   "id": "lyell:haarlem",
+   "kind": "lyell",
+   "question": "In 1853 the Dutch turned the Lake of Haarlem, 45,000 acres of water, into dry land. How?",
+   "answer": "Pumps worked by steam",
+   "wrong": [
+    "Windmills",
+    "A tunnel to the sea",
+    "Filling it with sand"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=It%20is%20not%20many%20years%20since%20the%20Government%20of%20Holland",
+   "note": "by means of powerful pumps constantly worked by steam"
+  },
+  {
+   "id": "lyell:mammoth-ravine",
+   "kind": "lyell",
+   "question": "Near Natchez on the Mississippi, the Mammoth Ravine is 7 miles long and up to 60 feet deep. When did it form, by the locals' account?",
+   "answer": "Since the New Madrid earthquake of 1811–12",
+   "wrong": [
+    "In the last ice age",
+    "Over a thousand years of floods",
+    "When the mammoths trampled it"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=One%20of%20the%20narrow%20valleys%20near%20Natchez%2C%20due%20to%20this",
+   "note": "it is said to have been entirely formed since the earthquake at New Madrid."
+  },
+  {
+   "id": "lyell:le-puy-plaster",
+   "kind": "lyell",
+   "question": "Why was a 'fossil man' in volcanic rock from Le Puy suspected of being faked?",
+   "answer": "Plaster of Paris seemed to have been put in to hold it",
+   "wrong": [
+    "Its teeth were a horse's",
+    "It was wearing a ring",
+    "Its bones were carved wood"
+   ],
+   "source": "Lyell, The Geological Evidences of the Antiquity of Man (1863)",
+   "link": "https://www.gutenberg.org/cache/epub/6335/pg6335-images.html#:~:text=One%20of%20them%2C%20now%20in%20the%20possession%20of%20M.%20Pichot%2DDumazel",
+   "note": "is suspected of having had some plaster of Paris introduced into it to bind the bones more firmly together in the loose volcanic tuff."
+  },
+  {
+   "id": "origins:floresiensis-island",
+   "kind": "origins",
+   "question": "In 2003, bones of a small human species, about a metre (3.5 ft) tall, were found in a cave on which island?",
+   "answer": "Flores, in Indonesia",
+   "wrong": [
+    "Java, in Indonesia",
+    "Borneo",
+    "Madagascar"
+   ],
+   "source": "Smithsonian Human Origins",
+   "link": "https://humanorigins.si.edu/evidence/human-fossils/species/homo-floresiensis",
+   "note": "Homo floresiensis was found in Liang Bua cave in 2003 and named in 2004. Its bones are roughly 100,000 to 60,000 years old."
+  },
+  {
+   "id": "origins:floresiensis-nickname",
+   "kind": "origins",
+   "question": "What did the newspapers nickname Homo floresiensis?",
+   "answer": "The Hobbit",
+   "wrong": [
+    "The Pixie",
+    "The Elf",
+    "The Gnome"
+   ],
+   "source": "Australian Museum",
+   "link": "https://australian.museum/learn/science/human-evolution/homo-floresiensis/",
+   "note": "Small, with big feet, and from a remote island: 'the Hobbit', after Tolkien's characters, stuck."
+  },
+  {
+   "id": "origins:gibraltar-skull",
+   "kind": "origins",
+   "question": "An adult Neanderthal skull was found eight years before the Neander Valley one, but nobody realised what it was. Where?",
+   "answer": "Gibraltar",
+   "wrong": [
+    "Malta",
+    "Sicily",
+    "Cornwall"
+   ],
+   "source": "Natural History Museum",
+   "link": "https://www.nhm.ac.uk/discover/first-adult-neanderthal-skull.html",
+   "note": "Gibraltar 1, an adult female, came from Forbes' Quarry in 1848. A Neanderthal skull found at Engis, Belgium, in 1829 also went unrecognised for years."
+  },
+  {
+   "id": "origins:shanidar-country",
+   "kind": "origins",
+   "question": "Pollen in a Neanderthal grave in Shanidar Cave led to the idea of a 'flower burial'. Which country is the cave in?",
+   "answer": "Iraq",
+   "wrong": [
+    "Israel",
+    "Turkey",
+    "Iran"
+   ],
+   "source": "Smithsonian Human Origins",
+   "link": "https://humanorigins.si.edu/evidence/human-fossils/fossils/shanidar-1",
+   "note": "The cave is in Iraqi Kurdistan. Ralph Solecki's digs there in the 1950s found remains of ten Neanderthals, and a new dig found another, Shanidar Z, in 2018."
+  },
+  {
+   "id": "origins:shanidar-pollen",
+   "kind": "origins",
+   "question": "Many scientists now doubt Shanidar's 'flower burial'. What else may have brought the pollen into the grave?",
+   "answer": "Burrowing animals, such as rodents or bees",
+   "wrong": [
+    "Floodwater",
+    "A rockfall from the roof",
+    "Smoke from a campfire"
+   ],
+   "source": "University of Cambridge",
+   "link": "https://www.cam.ac.uk/stories/shanidarz",
+   "note": "Gerbil-like jirds, common in the cave, drag flowers into burrows, and a 2023 study blamed ground-nesting bees. Some think pollen came in on the 1950s diggers' boots."
+  },
+  {
+   "id": "origins:neanderthal-art-spain",
+   "kind": "origins",
+   "question": "In 2018, red paint in three Spanish caves was dated to over 64,000 years ago, before modern humans reached Europe. If the dates are right, who made it?",
+   "answer": "Neanderthals",
+   "wrong": [
+    "Homo erectus",
+    "Denisovans",
+    "The first Cro-Magnons"
+   ],
+   "source": "University of Southampton",
+   "link": "https://www.southampton.ac.uk/news/2018/02/neanderthals-art.page",
+   "note": "Hoffmann et al. (Science, 2018) used uranium-thorium dating at La Pasiega, Maltravieso and Ardales. Critics say the method can overstate ages, and the debate is unsettled."
+  },
+  {
+   "id": "origins:krapina-talons",
+   "kind": "origins",
+   "question": "At Krapina, in Croatia, Neanderthals seem to have made jewellery about 130,000 years ago. From what?",
+   "answer": "Eagle talons",
+   "wrong": [
+    "Seashells",
+    "Mammoth ivory beads",
+    "Amber"
+   ],
+   "source": "PLOS ONE (2015)",
+   "link": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0119802",
+   "note": "White-tailed eagle talons with cut marks and polish, perhaps strung as a necklace or bracelet, published by Radovčić and colleagues in 2015."
+  },
+  {
+   "id": "origins:kebara-hyoid",
+   "kind": "origins",
+   "question": "Which bone, found with a Neanderthal at Kebara Cave in 1983, suggested Neanderthals could speak much as we do?",
+   "answer": "The hyoid, a small bone in the throat",
+   "wrong": [
+    "The breastbone",
+    "A kneecap",
+    "The jawbone"
+   ],
+   "source": "Australian Museum",
+   "link": "https://australian.museum/learn/science/human-evolution/how-do-we-know-if-they-could-speak/",
+   "note": "The Kebara 2 hyoid is almost identical to ours. It hints at speech but can't prove it: a pig's hyoid is very like ours too."
+  },
+  {
+   "id": "origins:neanderthal-dna",
+   "kind": "origins",
+   "question": "On average, roughly how much of the DNA of people with ancestry from outside Africa comes from Neanderthals?",
+   "answer": "Around 2 percent",
+   "wrong": [
+    "None at all",
+    "About 20 percent",
+    "About half"
+   ],
+   "source": "Natural History Museum",
+   "link": "https://www.nhm.ac.uk/discover/news/2024/december/neanderthals-homo-sapiens-interbred-within-past-50000-years.html",
+   "note": "It's a small legacy shared across humanity, not a divide between peoples: people with African ancestry carry some too, partly from ancient migrations back into Africa."
+  },
+  {
+   "id": "origins:denisovan-finger",
+   "kind": "origins",
+   "question": "Denisovans, a human group nobody knew of, were first identified in 2010 from what?",
+   "answer": "The DNA in a single finger bone",
+   "wrong": [
+    "A complete skeleton",
+    "Footprints in volcanic ash",
+    "Paintings on a cave wall"
+   ],
+   "source": "Natural History Museum",
+   "link": "https://www.nhm.ac.uk/discover/denisovans.html",
+   "note": "The little-finger bone, from Denisova Cave in Siberia's Altai mountains, belonged to a girl who lived about 60,000 years ago."
+  },
+  {
+   "id": "origins:denny",
+   "kind": "origins",
+   "question": "In 2018, bone from Denisova Cave turned out to belong to a girl nicknamed Denny. What was special about her?",
+   "answer": "Her mother was a Neanderthal and her father a Denisovan",
+   "wrong": [
+    "She was the oldest human ever found",
+    "She had been buried with flowers",
+    "She was the first Denisovan found in Europe"
+   ],
+   "source": "Natural History Museum",
+   "link": "https://www.nhm.ac.uk/discover/denisovans.html",
+   "note": "Slon and colleagues (Nature, 2018) read her genome from one bone fragment: the first known first-generation child of the two groups."
+  },
+  {
+   "id": "origins:denisovan-altitude",
+   "kind": "origins",
+   "question": "A gene variant that many Tibetans inherited from Denisovans helps them with what?",
+   "answer": "Living at high altitude",
+   "wrong": [
+    "Digesting milk",
+    "Seeing in the dark",
+    "Running long distances"
+   ],
+   "source": "Nature (2014)",
+   "link": "https://www.nature.com/articles/nature13408",
+   "note": "The EPAS1 variant affects how the body copes with the thin air of high places (Huerta-Sánchez and colleagues, Nature, 2014)."
+  },
+  {
+   "id": "origins:naledi-recruits",
+   "kind": "origins",
+   "question": "To dig out Homo naledi in South Africa's Rising Star cave in 2013, Lee Berger sought scientists who could do what?",
+   "answer": "Fit through a gap about 18 cm (7 in) wide",
+   "wrong": [
+    "Dive through flooded cave tunnels",
+    "Pilot a helicopter",
+    "Read ancient rock engravings"
+   ],
+   "source": "University of the Witwatersrand",
+   "link": "https://www.wits.ac.za/homonaledi/whats-new/news/back-to-the-future-space-age-exploration-for-pre-historic-bones-.html",
+   "note": "Six women were chosen and nicknamed the 'underground astronauts'. They also had to climb down a 12-metre (39 ft) vertical chute."
+  },
+  {
+   "id": "origins:lucy-name",
+   "kind": "origins",
+   "question": "Lucy, the 3.2-million-year-old skeleton found in Ethiopia in 1974, was named after what?",
+   "answer": "A Beatles song playing in the camp",
+   "wrong": [
+    "The finder's daughter",
+    "The village nearest the site",
+    "The first letter of her Latin name"
+   ],
+   "source": "Institute of Human Origins, ASU",
+   "link": "https://iho.asu.edu/node/15",
+   "note": "'Lucy in the Sky with Diamonds' played over and over the night she was found at Hadar. In Ethiopia she is also known as Dinkinesh."
+  },
+  {
+   "id": "origins:habilis",
+   "kind": "origins",
+   "question": "Homo habilis, named in 1964, got its name for what?",
+   "answer": "It made stone tools: habilis means 'handy'",
+   "wrong": [
+    "It walked upright: habilis means 'upright'",
+    "It was the first to use fire: habilis means 'hearth'",
+    "It lived in caves: habilis means 'dwelling'"
+   ],
+   "source": "Smithsonian Human Origins",
+   "link": "https://humanorigins.si.edu/evidence/human-fossils/species/homo-habilis",
+   "note": "Louis Leakey, Phillip Tobias and John Napier named it from Olduvai Gorge fossils found with stone tools: 'handy man'."
+  },
+  {
+   "id": "origins:lomekwi",
+   "kind": "origins",
+   "question": "How old are the oldest known stone tools, from Lomekwi in Kenya?",
+   "answer": "About 3.3 million years",
+   "wrong": [
+    "About 300,000 years",
+    "About 40,000 years",
+    "About 33 million years"
+   ],
+   "source": "Nature (2015)",
+   "link": "https://www.nature.com/articles/nature14464",
+   "note": "Harmand et al. (2015): older than any known fossil of our genus, Homo, so another kind of hominin probably made them. Some still question how deliberate they were."
+  },
+  {
+   "id": "origins:fire",
+   "kind": "origins",
+   "question": "Burnt bone and plant ash in Wonderwerk Cave, South Africa, suggest people's ancestors used fire how long ago?",
+   "answer": "About a million years ago",
+   "wrong": [
+    "About 100,000 years ago",
+    "About 10,000 years ago",
+    "About 10 million years ago"
+   ],
+   "source": "University of Toronto",
+   "link": "https://utoronto.ca/news/humans-used-fire-million-years-ago",
+   "note": "Berna et al. (2012) found the ash about 30 m inside the cave, probably from Homo erectus times. When people first learned to make fire, not just use it, is still argued."
+  },
+  {
+   "id": "origins:altamira-finder",
+   "kind": "origins",
+   "question": "In 1879, who first noticed the bison painted on the ceiling of the Altamira cave in Spain?",
+   "answer": "Marcelino Sanz de Sautuola's young daughter, María",
+   "wrong": [
+    "A shepherd sheltering from a storm",
+    "A dog chasing a fox",
+    "A miner looking for coal"
+   ],
+   "source": "Linda Hall Library",
+   "link": "https://www.lindahall.org/about/news/scientist-of-the-day/marcelino-sanz-de-sautuola/",
+   "note": "Her father was digging the cave floor for ancient tools when she looked up and called out that there were painted oxen. She is usually said to have been eight."
+  },
+  {
+   "id": "origins:altamira-forgery",
+   "kind": "origins",
+   "question": "How did most experts first greet the Altamira cave paintings?",
+   "answer": "They called them a modern forgery",
+   "wrong": [
+    "They hailed them as Roman",
+    "They said they were natural stains",
+    "They declared them the work of monks"
+   ],
+   "source": "Linda Hall Library",
+   "link": "https://www.lindahall.org/about/news/scientist-of-the-day/marcelino-sanz-de-sautuola/",
+   "note": "Sautuola was even accused of painting them himself. Only in 1902 did Émile Cartailhac, a leading sceptic, publish an article admitting they were genuine."
+  },
+  {
+   "id": "origins:lascaux",
+   "kind": "origins",
+   "question": "Who found the painted cave of Lascaux, in France, in 1940?",
+   "answer": "Four teenagers",
+   "wrong": [
+    "Two archaeologists",
+    "A farmer ploughing a field",
+    "Soldiers digging a trench"
+   ],
+   "source": "Lascaux (official site)",
+   "link": "https://lascaux.fr/en/history-of-lascaux/",
+   "note": "Marcel Ravidat, Jacques Marsal, Georges Agniel and Simon Coencas went in on 12 September 1940. The story says Ravidat's dog, Robot, found the hole first."
+  },
+  {
+   "id": "origins:chauvet",
+   "kind": "origins",
+   "question": "Chauvet Cave, found in 1994, stands out for paintings of animals rarely shown in other caves. Which?",
+   "answer": "Lions and rhinoceroses",
+   "wrong": [
+    "Horses and bison",
+    "Deer and salmon",
+    "Pigs and goats"
+   ],
+   "source": "The Met (Heilbrunn Timeline)",
+   "link": "https://www.metmuseum.org/essays/chauvet-cave-ca-30000-b-c",
+   "note": "Lions, mammoths and rhinoceroses dominate its art, a far higher share than in later cave art, though these animals were rarely hunted. Its paintings are over 30,000 years old."
+  },
+  {
+   "id": "origins:sulawesi-pig",
+   "kind": "origins",
+   "question": "The oldest known cave paintings of animals, on the Indonesian island of Sulawesi, often show which animal?",
+   "answer": "Wild pigs",
+   "wrong": [
+    "Horses",
+    "Mammoths",
+    "Crocodiles"
+   ],
+   "source": "Nature (2024)",
+   "link": "https://www.nature.com/articles/s41586-024-07541-7",
+   "note": "A warty pig at Leang Tedongnge is at least 45,500 years old (2021), and a scene of people and a pig at Leang Karampuang at least 51,200 years (2024)."
+  },
+  {
+   "id": "origins:lion-man",
+   "kind": "origins",
+   "question": "The Lion-man, carved about 40,000 years ago and found in a German cave, is what?",
+   "answer": "A mammoth-ivory figure with a lion's head",
+   "wrong": [
+    "A painting of a lion hunt",
+    "A lion's skull worn as a mask",
+    "A clay lion with a man's face"
+   ],
+   "source": "Museum Ulm",
+   "link": "https://museumulm.de/en/collections/archaeology",
+   "note": "Pieced together from ivory fragments found at Hohlenstein-Stadel cave in 1939, it's one of the oldest known carvings of an imagined being."
+  },
+  {
+   "id": "origins:flutes",
+   "kind": "origins",
+   "question": "Some of the oldest known musical instruments, about 40,000 years old, are flutes from German caves. What are they made from?",
+   "answer": "Bird bone and mammoth ivory",
+   "wrong": [
+    "Reeds and river cane",
+    "Fired clay",
+    "Hollowed antler"
+   ],
+   "source": "Museum für Urgeschichte und Eiszeitkunst, Blaubeuren",
+   "link": "https://www.urmu.de/en/welterbe/fundstellen/geissenkloesterle",
+   "note": "Geissenklösterle cave gave two swan-bone flutes and one of mammoth ivory; a vulture-bone flute came from nearby Hohle Fels. A claimed Neanderthal flute from Slovenia is disputed."
+  },
+  {
+   "id": "origins:blombos",
+   "kind": "origins",
+   "question": "A piece of red ochre from Blombos Cave in South Africa, scratched with a crosshatch pattern, is how old?",
+   "answer": "About 75,000 years",
+   "wrong": [
+    "About 7,500 years",
+    "About 750,000 years",
+    "About 7.5 million years"
+   ],
+   "source": "Smithsonian Human Origins",
+   "link": "https://humanorigins.si.edu/evidence/behavior/recording-information/blombos-ocher-plaque",
+   "note": "Dated to about 77,000 to 75,000 years, its neat crosshatched lines are among the oldest known signs of symbolic thought, from long before Europe's painted caves."
+  },
+  {
+   "id": "origins:revolution-that-wasnt",
+   "kind": "origins",
+   "question": "Some argued modern behaviour (art, symbols, ornaments) appeared suddenly about 40,000 years ago in Europe: a 'human revolution'. What was the famous 2000 reply called?",
+   "answer": "The Revolution That Wasn't",
+   "wrong": [
+    "The Slow Fuse",
+    "Out of the Cave",
+    "The Slow Dawn"
+   ],
+   "source": "Journal of Human Evolution (2000)",
+   "link": "https://doi.org/10.1006/jhev.2000.0435",
+   "note": "Sally McBrearty and Alison Brooks argued these behaviours built up gradually in Africa, over hundreds of thousands of years. Doubted at first, it has since won over many."
   }
  ]
 }

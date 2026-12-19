@@ -269,6 +269,27 @@ def test_what_was_left_out_stays_out():
     assert not left_out_answers & offered - {q["answer"] for q in questions}
 
 
+def test_a_scenario_is_checked_against_its_passage():
+    curation = json.loads(bread_build.CURATION.read_text(encoding="utf-8"))
+    lyell = [s for s in curation["scenarios"] if s["book"] == "lyell"]
+    assert len(lyell) >= 40 and {q["kind"] for q in bread_build.scenarios({"scenarios": lyell})} == {"lyell"}
+    for broken in ({**lyell[0], "entry": "words in no passage"}, {**lyell[0], "note": "Words the book never said."}):
+        with pytest.raises(AssertionError):
+            bread_build.scenarios({"scenarios": [broken]})
+
+
+def test_modern_questions_bring_their_own_source():
+    curation = json.loads(bread_build.CURATION.read_text(encoding="utf-8"))
+    origins = [q for q in curation["modern"] if q["kind"] == "origins"]
+    assert len(origins) >= 20 and all(q["checked"] for q in origins)
+    built = bread_build.modern({"modern": origins})
+    assert all(q["link"].startswith("https://") and q["source"] and "checked" not in q for q in built)
+    for broken in ({**origins[0], "link": ""}, {**origins[0], "kind": "gossip"}, {**origins[0], "checked": ""},
+                   {**origins[0], "wrong": [origins[0]["answer"], *origins[0]["wrong"][1:]]}):
+        with pytest.raises(AssertionError):
+            bread_build.modern({"modern": [broken]})
+
+
 def test_the_build_is_up_to_date():
     """lib/bread.json is what the build makes from the books and the curation file now."""
     assert bread_build.build()["questions"] == json.loads(bread.DATA.read_text(encoding="utf-8"))["questions"]

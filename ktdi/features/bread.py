@@ -343,9 +343,10 @@ DAILY = daily.register(daily.Daily(
 @commands.guild_only()
 async def bread(ctx: commands.Context):
     """How well do you 🍞? Or, as they'd put it in Somerset, how well do you be read? One question a day from the old
-    books: what a lost word or a bit of 1811 slang meant, how Bierce defined something, what a flower said, or what
-    you'd have done at a Victorian dinner or on Plough Monday in 1826. Four answers, one right. Press a button to
-    answer, whenever you like: only you see your answer, and you can't change it. The next day's post (the daily bread)
+    books: what a lost word or a bit of 1811 slang meant, how Bierce defined something, what a flower said, what
+    you'd have done at a Victorian dinner or on Plough Monday in 1826, or what the Victorians dug out of caves (Lyell's
+    Neanderthals, flint axes and first burials); and human origins as science knows them now. Four answers, one right. Press a button to answer, whenever you like:
+    only you see your answer, and you can't change it. The next day's post (the daily bread)
     gives the answer, who got it right, the book's own words and a link, with the new question. This shows you today's
     question (privately), and yesterday's answer.
 
