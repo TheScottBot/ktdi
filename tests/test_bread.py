@@ -148,6 +148,23 @@ def test_a_kind_is_picked_before_a_question(monkeypatch):
     assert 60 < picked.count("lostword") < 140  # About half, not 1 in 51
 
 
+def test_no_kind_three_days_running(monkeypatch):
+    kinds = ("bierce", "slang")
+    monkeypatch.setattr(bread, "QUESTIONS", {f"{k}{n}": question(f"{k}{n}", kind=k) for k in kinds for n in range(60)})
+    asked = [bread.open_bake(111, 500).question["kind"] for _ in range(60)]
+    assert not any(len(set(asked[i:i + 3])) == 1 for i in range(58))
+    assert any(asked[i] == asked[i + 1] for i in range(59))  # Two running is fine
+
+
+def test_a_kind_sits_out_only_on_its_own_server_and_if_theres_another(monkeypatch):
+    monkeypatch.setattr(bread, "QUESTIONS", {f"b{n}": question(f"b{n}", kind="bierce") for n in range(5)})
+    for _ in range(3):  # Nothing else to ask: it carries on
+        assert bread.open_bake(111, 500).question["kind"] == "bierce"
+    bread.QUESTIONS["s"] = question("s", kind="slang")
+    assert {bread.pick_question(111)["kind"] for _ in range(50)} == {"slang"}  # A run already too long ends at once
+    assert {bread.pick_question(222)["kind"] for _ in range(50)} == {"bierce", "slang"}
+
+
 def test_a_streak_is_mentioned(channel, bank):
     bread.QUESTIONS.update({f"q{n}": question(f"q{n}") for n in range(6)})
     for day in range(4):

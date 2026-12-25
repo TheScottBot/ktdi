@@ -9,7 +9,8 @@ picked until the next day's post. /bread today shows today's question again, for
 The questions are in ktdi/lib/bread.json, built by ktdi/tools/bread_build.py from the old books (and
 scenarios written by hand, checked against their passages). A server gets every question once before any comes round
 again; a kind of question (lost words, Grose's slang, Bierce, the etiquette manuals...) is picked first, then one of
-its questions, so the biggest books don't crowd out the rest. Scores follow the shared state like everything else (a
+its questions, so the biggest books don't crowd out the rest, and no kind comes up more than MOST_RUNNING days
+running. Scores follow the shared state like everything else (a
 shared server sees every shared server's answers); streaks count the server's own questions. Everyone who gets the
 day's question right gets a 🍞: they're counted on the rap sheet (breads), and the table gives your loaf (LOAVES).
 
@@ -37,6 +38,7 @@ EMOJI = "🍞"
 COLOUR = discord.Color.from_rgb(196, 140, 72)  # Golden crust
 LETTERS = ["🇦", "🇧", "🇨", "🇩"]
 WEEK = 7  # "Last 7 days": the server's last 7 questions (counted in questions: a millisecond can shift days)
+MOST_RUNNING = 2  # The most questions of one kind (Bierce, say) in a row
 STREAK_SHOWN = 3  # A run of right answers this long is mentioned with the answer
 SHOWN = 15  # On /bread scores
 NOTE_LENGTH = 300  # The book's own words, with the answer
@@ -128,11 +130,17 @@ def last_closed(guild_id: int) -> Bake | None:
 
 
 def pick_question(guild_id: int) -> dict:
-    """One the server hasn't had (or, once it's had them all, any): a kind first, then one of that kind's."""
+    """One the server hasn't had (or, once it's had them all, any): a kind first, then one of that kind's. A kind
+    that's had the last MOST_RUNNING questions sits this one out, unless it's all that's left."""
     asked = {row[0] for row in db.conn.execute("SELECT question_id FROM bread_bakes WHERE guild_id = ?",
                                                (guild_id,))}
     fresh = [q for q in QUESTIONS.values() if q["id"] not in asked] or list(QUESTIONS.values())
-    kind = random.choice(sorted({q["kind"] for q in fresh}))
+    kinds = {q["kind"] for q in fresh}
+    last = [QUESTIONS.get(row[0], {}).get("kind") for row in db.conn.execute(
+        "SELECT question_id FROM bread_bakes WHERE guild_id = ? ORDER BY id DESC LIMIT ?", (guild_id, MOST_RUNNING))]
+    if len(last) == MOST_RUNNING and len(set(last)) == 1:
+        kinds = kinds - set(last) or kinds
+    kind = random.choice(sorted(kinds))
     return random.choice([q for q in fresh if q["kind"] == kind])
 
 
